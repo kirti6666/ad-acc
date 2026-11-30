@@ -159,17 +159,32 @@ section{padding:72px 0}
 
 /* lanes */
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
-.lane{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:#fff;display:flex;flex-direction:column;gap:10px}
-.lane-top{display:flex;justify-content:space-between;align-items:center}
-.risk{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.lane{position:relative;border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 36px -28px rgba(0,0,0,.25);overflow:hidden}
+.lane::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--green)}
+.lane.usd::before{background:var(--ink)}
+.lane-head{display:flex;align-items:center;gap:12px}
+.lane-head h3{font-size:1.2rem;line-height:1.2}
+.lane-head .muted{font-size:13.5px}
+.lane-head .risk{margin-left:auto}
+.risk{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
 .risk.low{background:#e3f8ea;color:var(--green-d)}
 .risk.high{background:#fdecee;color:#b4233a}
-.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
-.meter i{display:block;height:100%;border-radius:9px}
-.meter.low i{width:25%;background:var(--green)}
-.meter.high i{width:85%;background:linear-gradient(90deg,#f5a524,#e0364f)}
-.lane .tags{margin:2px 0}
-.lane .rails{margin-top:auto}
+.meter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--muted)}
+.seg{display:flex;gap:4px}
+.seg i{width:26px;height:6px;border-radius:3px;background:#dfe2de}
+.seg.low i:first-child{background:var(--green)}
+.seg.high i:nth-child(-n+4){background:#e0364f}
+.seg.high i:nth-child(-n+2){background:#f5a524}
+.spec{display:grid;gap:0}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec div:first-child{padding-top:0}
+.spec dt{color:var(--muted)}
+.spec dd{color:var(--ink);font-weight:500;text-align:right}
+.lane .tags{margin:0;gap:6px}
+.lane .tags span{border:0;background:var(--soft);border-radius:8px;padding:4px 10px;font-size:12.5px;color:#454a46}
+.lane-cta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-weight:500;font-size:14.5px;color:var(--ink);transition:background .2s,color .2s}
+.lane-cta:hover{background:var(--ink);color:#fff}
+.lane.inr .lane-cta:hover{background:var(--green);border-color:var(--green)}
 .cur{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--lime);color:var(--ink)}
 .lane.usd .cur{background:var(--ink);color:var(--lime)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
@@ -505,21 +520,19 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   <div class="wrap">
     <div class="center"><span class="eyebrow">Billing lanes</span><h2 style="margin-top:14px">Your restriction risk decides how you pay.</h2><p class="muted" style="margin-top:10px">Low-risk businesses pay in ₹. Businesses Meta is more likely to restrict pay in $.</p></div>
     <div class="lanes">
-      <article class="lane">
-        <div class="lane-top"><span class="risk low">Low restriction risk</span><span class="cur">₹</span></div>
-        <h3>Pay in INR</h3>
-        <div class="meter low" aria-hidden="true"><i></i></div>
-        <p class="muted">For businesses Meta rarely flags. No forex markup, no international card.</p>
+      <article class="lane inr">
+        <div class="lane-head"><span class="cur">₹</span><div><h3>INR account</h3><span class="muted">Pay in Indian Rupees</span></div><span class="risk low">Low risk</span></div>
+        <div class="meter"><span>Restriction risk</span><div class="seg low" aria-label="Low restriction risk"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <dl class="spec"><div><dt>Best for</dt><dd>Businesses Meta rarely flags</dd></div><div><dt>Payment</dt><dd>UPI · NEFT / IMPS</dd></div><div><dt>Billing</dt><dd>Invoice on every payment</dd></div></dl>
         <div class="tags"><span>Local services</span><span>D2C &amp; e-com</span><span>Education</span><span>Real estate</span><span>Clinics</span></div>
-        <p class="rails">Pay via <b>UPI · NEFT / IMPS</b> · invoice included</p>
+        <a class="lane-cta" href="#contact" data-wa="Hi Nexus Bee! I want an INR agency ad account.">Get an INR account <span>→</span></a>
       </article>
       <article class="lane usd">
-        <div class="lane-top"><span class="risk high">High restriction risk</span><span class="cur">$</span></div>
-        <h3>Pay in USD</h3>
-        <div class="meter high" aria-hidden="true"><i></i></div>
-        <p class="muted">For niches Meta reviews strictly, run on USD accounts with a longer trust history.</p>
+        <div class="lane-head"><span class="cur">$</span><div><h3>USD account</h3><span class="muted">Pay in US Dollars</span></div><span class="risk high">High risk</span></div>
+        <div class="meter"><span>Restriction risk</span><div class="seg high" aria-label="High restriction risk"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <dl class="spec"><div><dt>Best for</dt><dd>Niches Meta reviews strictly</dd></div><div><dt>Payment</dt><dd>USDT · International transfer</dd></div><div><dt>Account</dt><dd>Longer trust history</dd></div></dl>
         <div class="tags"><span>Forex</span><span>Crypto</span><span>Gambling</span><span>Betting</span><span>CBD</span><span>Dating</span><span>Credit Repair</span><span>Debt Relief</span><span>Trading Signals</span><span>Investment Coaching</span></div>
-        <p class="rails">Pay via <b>USDT · International transfer</b></p>
+        <a class="lane-cta" href="#contact" data-wa="Hi Nexus Bee! I want a USD agency ad account.">Get a USD account <span>→</span></a>
       </article>
     </div>
     <div class="notice"><b>Restricted isn't prohibited.</b> Every ad must still follow Meta's Advertising Standards. Some niches also need Meta's permission or a licence. We don't take scams, illegal products or misleading claims.</div>
