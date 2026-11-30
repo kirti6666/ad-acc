@@ -229,24 +229,27 @@ section{padding:72px 0}
 .ind-txt .tags{margin:14px 0 0}
 
 /* pricing */
-.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;margin-top:30px;align-items:start}
-.pk-info{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:10px;justify-items:start}
-.pk-info h3{font-size:1.3rem}
-.pk-pts{list-style:none;display:grid;gap:8px;font-size:14.5px;color:var(--ink)}
+.pk{display:grid;gap:12px;margin-top:24px}
+.pk-info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 40px;align-items:center}
+.pk-l,.pk-r{display:grid;gap:8px;justify-items:start}
+.pk-info h3{font-size:1.15rem}
+.pk-info .muted{font-size:14.5px;line-height:1.5}
+.pk-pts{list-style:none;display:grid;gap:5px;font-size:14px;color:var(--ink)}
 .pk-pts li::before{content:"✓";color:var(--green);font-weight:700;margin-right:9px}
 .pk-info .tags{margin:4px 0 0}
 .pk-info .tags span{border:0;background:var(--soft);border-radius:8px;padding:4px 10px;font-size:12.5px}
-.pk-grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:12px}
-.pkg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 14px;display:grid;gap:2px;text-align:center;transition:border-color .2s,transform .2s}
+.pk-grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;align-content:start}
+.pkg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px 10px;display:grid;gap:0;text-align:center;transition:border-color .2s,transform .2s}
 .pkg:hover{border-color:var(--green);transform:translateY(-2px)}
-.pkg b{font-size:34px;font-weight:600;line-height:1.1;color:var(--ink);letter-spacing:-.03em}
-.pkg .unit{font-size:13px;color:var(--muted)}
-.pkg .pp{display:grid;gap:2px;margin:12px 0;padding:10px 0;border-block:1px dashed var(--line);font-size:15px;font-weight:600;color:var(--ink)}
-.pkg-btn{display:block;padding:9px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.pkg b{font-size:26px;font-weight:600;line-height:1.1;color:var(--ink);letter-spacing:-.03em}
+.pkg .unit{font-size:12.5px;color:var(--muted)}
+.pkg .pp{display:flex;justify-content:center;gap:10px;margin:8px 0;padding:6px 0;border-block:1px dashed var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+.pkg-btn{display:block;padding:7px;border-radius:9px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:500}
 .pkg-btn:hover{background:var(--green)}
-.pk-managed{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px;background:linear-gradient(120deg,#f1fbe1,#fff);border:1px solid #d9eebb}
+.pk-managed{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px;background:linear-gradient(120deg,#f1fbe1,#fff);border:1px solid #d9eebb}
 .pk-managed b{display:block;color:var(--ink);font-weight:600}
 .pk-managed span{font-size:14px;color:var(--muted)}
+.pk-managed .btn{flex:none;white-space:nowrap}
 
 /* faq */
 .faq{max-width:860px;margin:28px auto 0}
@@ -335,11 +338,14 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .mcard{margin-top:28px}
   .ind-vis{margin-top:24px}
   .ind-txt{gap:12px;margin-top:20px}
-  .pk{grid-template-columns:1fr;gap:14px;margin-top:22px}
-  .pk-info{padding:18px}
-  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .pkg b{font-size:28px}
-  .pkg:last-child:nth-child(odd){grid-column:1/-1}
+  .pk{grid-template-columns:1fr;gap:10px;margin-top:18px}
+  .pk-info{padding:16px;grid-template-columns:1fr}
+  .pk-info .tags{display:none}
+  .pk-grid{grid-template-columns:1fr;gap:8px}
+  .pkg{grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;text-align:left;padding:10px 10px 10px 14px}
+  .pkg b{font-size:20px}
+  .pkg .pp{margin:0;padding:0;border:0;font-size:13.5px;justify-content:flex-end}
+  .pkg-btn{padding:7px 14px}
   .pk-managed{flex-direction:column;align-items:stretch;text-align:center}
   .pk-managed .btn{justify-content:center}
   .faq{margin-top:24px}
@@ -639,31 +645,43 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     </div>
     <div class="pk" data-panel="unv">
       <div class="pk-info">
+        <div class="pk-l">
         <span class="risk low">Starter</span>
         <h3>Unverified agency ad accounts</h3>
         <p class="muted">Ready-to-use agency accounts without business verification. A low-cost way to test new offers and creatives.</p>
+        </div>
+        <div class="pk-r">
         <ul class="pk-pts"><li>Fast handover to your BM</li><li>Good for testing new offers</li><li>Top up in ₹ or $</li></ul>
         <div class="tags"><span>Beginners</span><span>Dropshippers</span><span>Offer testing</span></div>
+        </div>
       </div>
       <div class="pk-grid" style="--n:4"><div class="pkg"><b>1</b><span class="unit">account</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 1 Unverified agency ad account.">Order</a></div><div class="pkg"><b>3</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 3 Unverified agency ad accounts.">Order</a></div><div class="pkg"><b>5</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 5 Unverified agency ad accounts.">Order</a></div><div class="pkg"><b>10</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 10 Unverified agency ad accounts.">Order</a></div></div>
     </div>
     <div class="pk" data-panel="ver" hidden>
       <div class="pk-info">
+        <div class="pk-l">
         <span class="risk low">Best for scaling</span>
         <h3>Verified agency ad accounts</h3>
         <p class="muted">Business-verified agency accounts with higher trust, built for brands that run ads every day and scale budgets.</p>
+        </div>
+        <div class="pk-r">
         <ul class="pk-pts"><li>Higher trust and spend limits</li><li>Stable for daily campaigns</li><li>Priority support</li></ul>
         <div class="tags"><span>E-commerce brands</span><span>Agencies</span><span>Daily advertisers</span></div>
+        </div>
       </div>
       <div class="pk-grid" style="--n:5"><div class="pkg"><b>1</b><span class="unit">account</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 1 Verified agency ad account.">Order</a></div><div class="pkg"><b>3</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 3 Verified agency ad accounts.">Order</a></div><div class="pkg"><b>5</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 5 Verified agency ad accounts.">Order</a></div><div class="pkg"><b>10</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 10 Verified agency ad accounts.">Order</a></div><div class="pkg"><b>25</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 25 Verified agency ad accounts.">Order</a></div></div>
     </div>
     <div class="pk" data-panel="rep" hidden>
       <div class="pk-info">
+        <div class="pk-l">
         <span class="risk high">Backup</span>
         <h3>Replacement verified accounts</h3>
         <p class="muted">Verified backup accounts kept ready, so your campaigns keep running if an account gets disabled.</p>
+        </div>
+        <div class="pk-r">
         <ul class="pk-pts"><li>Verified backup accounts</li><li>Switch over in hours</li><li>No campaign downtime</li></ul>
         <div class="tags"><span>Scaling advertisers</span><span>Agencies</span><span>Peak seasons</span></div>
+        </div>
       </div>
       <div class="pk-grid" style="--n:4"><div class="pkg"><b>3</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 3 Replacement Verified agency ad accounts.">Order</a></div><div class="pkg"><b>5</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 5 Replacement Verified agency ad accounts.">Order</a></div><div class="pkg"><b>10</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 10 Replacement Verified agency ad accounts.">Order</a></div><div class="pkg"><b>20</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 20 Replacement Verified agency ad accounts.">Order</a></div></div>
     </div>
