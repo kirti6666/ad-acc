@@ -57,6 +57,7 @@ section{padding:72px 0}
 .alert-pill i{width:8px;height:8px;border-radius:50%;background:#e0364f;box-shadow:0 0 0 4px #f9d3d9}
 .hero .sub{max-width:620px;margin:18px auto 0;font-size:16.5px;color:var(--muted);text-wrap:balance}
 .hero h1 span{display:block;white-space:nowrap}
+.relief{font-style:normal;color:var(--green);padding:0 .08em;background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%)}
 .promo{position:relative;max-width:680px;margin:30px auto 0;border-radius:var(--r);background:linear-gradient(100deg,#effcd6 0%,#d9f79b 55%,#a9e65a 100%);padding:22px 26px;text-align:left;display:grid;grid-template-columns:1fr 210px;gap:20px;box-shadow:0 20px 50px -20px rgba(80,140,20,.35)}
 .promo .big{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(13,92,53,.18)}
 .promo .big b{font-size:54px;line-height:1;font-weight:500;color:var(--green-d);letter-spacing:-.04em}
@@ -101,7 +102,9 @@ section{padding:72px 0}
 .statement{position:relative;padding:84px 0;text-align:center;overflow:hidden}
 .statement::before,.statement::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(169,230,90,.45),transparent);top:40%}
 .statement::before{left:-260px}.statement::after{right:-260px}
-.statement h2{font-size:clamp(2.4rem,5vw,3.8rem);max-width:640px;margin:0 auto;position:relative;z-index:1}
+.statement h2 .plus{color:var(--green)}
+.statement h2 small{display:block;width:fit-content;margin:18px auto 0;padding:7px 18px;border-radius:999px;background:var(--lime-2);color:var(--green-d);font-size:clamp(14px,1.4vw,17px);font-weight:600;letter-spacing:0}
+.statement h2{font-size:clamp(2.4rem,5vw,3.8rem);max-width:720px;margin:0 auto;position:relative;z-index:1}
 .mini{position:absolute;background:#fff;border-radius:18px;box-shadow:0 14px 34px -14px rgba(0,0,0,.2);padding:12px 14px;font-size:12px;text-align:left;border:6px solid var(--lime-2)}
 .m1{left:12%;top:30px;width:170px}.m2{right:11%;top:36px;width:170px}.m3{left:5%;bottom:30px;width:170px}.m4{right:6%;bottom:26px;width:150px}
 
@@ -227,12 +230,13 @@ section{padding:72px 0}
 .wa{transition:opacity .3s,transform .3s}
 body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none}
 
+@media (max-width:1240px){.mini{display:none}}
 @media (max-width:1060px){
   .nav ul{display:none}
   .bento .s7,.bento .s5,.bento .s6{grid-column:span 12}
   .lanes,.mcard,.ind-txt,.plans,.cta{grid-template-columns:1fr}
   .cols{grid-template-columns:repeat(2,1fr)}
-  .f-d,.f-e,.m3,.m4{display:none}
+  .f-d,.f-e,.mini{display:none}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
@@ -324,7 +328,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 <section class="hero">
   <div class="wrap">
     <span class="alert-pill"><i></i>Ad account restricted again?</span>
-    <h1><span>Stop Fighting Restrictions.</span> <span>Go Stress-Free.</span> <span>Get an Agency Ad Account.</span></h1>
+    <h1><span>Stop Fighting Restrictions.</span> <span>Go Stress-Free.</span> <span><em class="relief">Get an Agency Ad Account.</em></span></h1>
     <p class="sub">Can't scale because you're stuck in the same restriction and appeal loop? Get a Nexus Bee agency ad account, keep your campaigns running, and get billed in the way that's most convenient for you.</p>
     <div class="promo">
       <div>
@@ -368,7 +372,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   <div class="mini m2" aria-hidden="true"><div class="k">Media buyer</div><div class="strong">Creative test #4 launched</div></div>
   <div class="mini m3" aria-hidden="true"><div class="k">Spend limit</div><div class="strong">High-limit tier</div></div>
   <div class="mini m4" aria-hidden="true"><div class="k">Support</div><div class="strong">Replied in 2 min</div></div>
-  <h2>Ad accounts and ad management, in one place.</h2>
+  <h2>Ad Account <span class="plus">+</span> <span style="white-space:nowrap">Ad Management</span> <small>All in one place</small></h2>
 </div>
 
 <!-- PRODUCTS: tabs + bento -->
