@@ -276,6 +276,29 @@ section{padding:72px 0}
 .cols a:hover{color:#fff}
 .legal{border-top:1px solid #2a2e2a;margin-top:56px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#7d837e}
 
+.enq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.enq-side .muted{margin-top:10px}
+.enq-ways{list-style:none;margin-top:24px;display:grid;gap:10px}
+.enq-ways li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+.enq-ways b{font-weight:600;color:var(--ink)}
+.enq-ways a{color:var(--green);font-weight:500}
+.enq-form{display:grid;gap:14px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 20px 44px -30px rgba(0,0,0,.3)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;border:0;min-width:0}
+.field>span,.field legend{font-size:13px;font-weight:600;color:var(--ink);padding:0;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:11px 13px;border:1px solid #d7dbd6;border-radius:10px;background:#fff}
+.field textarea{resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(10,143,76,.15)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 label{cursor:pointer;position:relative}
+.chips2 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.chips2 span{display:inline-block;padding:8px 14px;border:1px solid #d7dbd6;border-radius:999px;font-size:14px;color:#454a46;transition:all .15s}
+.chips2 input:checked+span{background:var(--green-d);border-color:var(--green-d);color:#fff}
+.chips2 input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.enq-submit{justify-content:center;width:100%;margin-top:4px}
+.enq-note{font-size:12.5px;color:var(--muted);text-align:center}
+.enq-ok{padding:12px 14px;border-radius:12px;background:#e3f8ea;color:var(--green-d);font-size:14px}
+.enq-ok a{text-decoration:underline;font-weight:600}
 .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(37,211,102,.6)}
 .wa svg{width:28px;height:28px;fill:#fff}
 .wa{transition:opacity .3s,transform .3s}
@@ -286,6 +309,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .nav ul{display:none}
   .bento .s7,.bento .s5,.bento .s6{grid-column:span 12}
   .lanes,.mcard,.ind-txt,.cta{grid-template-columns:1fr}
+  .enq{grid-template-columns:1fr;gap:28px}
   .cols{grid-template-columns:repeat(2,1fr)}
   .f-a,.f-c,.mini{display:none}
 }
@@ -338,6 +362,9 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .mcard{margin-top:28px}
   .ind-vis{margin-top:24px}
   .ind-txt{gap:12px;margin-top:20px}
+  .enq{grid-template-columns:1fr;gap:24px}
+  .row2{grid-template-columns:1fr}
+  .enq-form{padding:18px}
   .pk{grid-template-columns:1fr;gap:10px;margin-top:18px}
   .pk-info{padding:16px;grid-template-columns:1fr}
   .pk-info .tags{display:none}
@@ -381,6 +408,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
       <li><a href="#industries">Industries</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#enquiry">Contact</a></li>
     </ul>
     <div class="act">
       <a class="btn btn-dark btn-sm" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">Get an Account</a>
@@ -710,6 +738,41 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     </div>
   </div>
 </section>
+<!-- ENQUIRY FORM: submits by opening WhatsApp with the answers pre-filled (no server needed) -->
+<section id="enquiry">
+  <div class="wrap enq">
+    <div class="enq-side">
+      <span class="eyebrow">Contact</span>
+      <h2 style="margin-top:14px">Send us an enquiry</h2>
+      <p class="muted">Tell us about your business and we'll recommend the right account and plan. Most enquiries get a reply within minutes.</p>
+      <ul class="enq-ways">
+        <li><b>WhatsApp</b><a href="#contact" data-wa="Hi Nexus Bee!">+91 93563 72353</a></li>
+        <li><b>Call</b><a href="tel:+919356372353">+91 93563 72353</a></li>
+        <li><b>Call</b><a href="tel:+917210106050">+91 72101 06050</a></li>
+      </ul>
+    </div>
+    <form class="enq-form" id="enqForm">
+      <div class="row2">
+        <label class="field"><span>Name *</span><input id="enq-name" name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label class="field"><span>WhatsApp number *</span><input id="enq-phone" name="phone" type="tel" inputmode="tel" required pattern="[0-9+ ]{10,15}" autocomplete="tel" placeholder="+91 98765 43210" title="10 to 15 digits"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Business or website</span><input id="enq-biz" name="business" placeholder="e.g. mystore.in"></label>
+        <label class="field"><span>Category</span><select id="enq-cat" name="category"><option>Select category</option><option>E-commerce / D2C</option><option>Local services</option><option>Education</option><option>Real estate</option><option>Forex / Trading</option><option>Crypto</option><option>Gambling / Betting</option><option>Dating</option><option>Credit repair / Debt relief</option><option>Other</option></select></label>
+      </div>
+      <fieldset class="field"><legend>I'm interested in</legend><div class="chips2"><label><input type="radio" name="service" value="Ad account" checked><span>Ad account</span></label><label><input type="radio" name="service" value="Ad account + managed ads"><span>Ad account + managed ads</span></label></div></fieldset>
+      <fieldset class="field"><legend>Account type</legend><div class="chips2"><label><input type="radio" name="account" value="Unverified"><span>Unverified</span></label><label><input type="radio" name="account" value="Verified"><span>Verified</span></label><label><input type="radio" name="account" value="Replacement verified"><span>Replacement verified</span></label><label><input type="radio" name="account" value="Not sure" checked><span>Not sure</span></label></div></fieldset>
+      <div class="row2">
+        <label class="field"><span>Monthly ad budget</span><select id="enq-budget" name="budget"><option>Select budget</option><option>Under ₹50,000</option><option>₹50,000 – ₹2 lakh</option><option>₹2 lakh – ₹10 lakh</option><option>₹10 lakh+</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000+</option></select></label>
+        <fieldset class="field"><legend>Billing</legend><div class="chips2"><label><input type="radio" name="billing" value="INR ₹"><span>INR ₹</span></label><label><input type="radio" name="billing" value="USD $"><span>USD $</span></label><label><input type="radio" name="billing" value="Not sure" checked><span>Not sure</span></label></div></fieldset>
+      </div>
+      <label class="field"><span>Message</span><textarea id="enq-msg" name="message" rows="3" placeholder="Anything else we should know?"></textarea></label>
+      <button class="btn btn-dark enq-submit" type="submit">Send enquiry on WhatsApp <span class="arr">↗</span></button>
+      <p class="enq-note">Submitting opens WhatsApp with your details filled in. Just tap send.</p>
+      <div class="enq-ok" id="enqOk" hidden><b>Almost done!</b> If WhatsApp didn't open, <a id="enqLink" href="#" target="_blank" rel="noopener">tap here to send your enquiry</a>.</div>
+    </form>
+  </div>
+</section>
 </main>
 
 <!-- DARK FOOTER + CTA -->
@@ -748,6 +811,20 @@ const WA_NUMBER = '919356372353';
 document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.wa)}`;
   a.target = '_blank'; a.rel = 'noopener';
+});
+
+// Enquiry form: turn the answers into a pre-filled WhatsApp message (browser validation runs first)
+const enq = document.getElementById('enqForm');
+enq.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(enq), pick = k => (d.get(k) || '').trim();
+  const rows = [['Name', 'name'], ['WhatsApp', 'phone'], ['Business', 'business'], ['Category', 'category'], ['Interested in', 'service'], ['Account type', 'account'], ['Monthly budget', 'budget'], ['Billing', 'billing'], ['Message', 'message']]
+    .filter(([, k]) => pick(k) && !pick(k).startsWith('Select'))
+    .map(([l, k]) => `${l}: ${pick(k)}`);
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi Nexus Bee! New enquiry:\n' + rows.join('\n'))}`;
+  document.getElementById('enqLink').href = url;
+  document.getElementById('enqOk').hidden = false;
+  window.open(url, '_blank', 'noopener');
 });
 
 // Tab groups: buttons [data-tab] show the matching [data-panel] inside the same [data-tabs]
