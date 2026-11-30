@@ -159,9 +159,17 @@ section{padding:72px 0}
 
 /* lanes */
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
-.lane{border:1px solid var(--line);border-radius:var(--r);padding:32px;background:#fff}
-.lane .vis{background:var(--soft);border-radius:18px;padding:22px;margin-bottom:24px;min-height:200px;display:flex;align-items:center;justify-content:center}
-.lane h3{display:flex;align-items:center;gap:10px}
+.lane{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.lane-top{display:flex;justify-content:space-between;align-items:center}
+.risk{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.risk.low{background:#e3f8ea;color:var(--green-d)}
+.risk.high{background:#fdecee;color:#b4233a}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px}
+.meter.low i{width:25%;background:var(--green)}
+.meter.high i{width:85%;background:linear-gradient(90deg,#f5a524,#e0364f)}
+.lane .tags{margin:2px 0}
+.lane .rails{margin-top:auto}
 .cur{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--lime);color:var(--ink)}
 .lane.usd .cur{background:var(--ink);color:var(--lime)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
@@ -299,8 +307,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .b{min-height:0}
   .b h3,.lane h3{font-size:1.2rem}
   .lanes{margin-top:28px}
-  .lane{padding:20px}
-  .lane .vis{min-height:0;padding:16px}
+  .lane{padding:18px}
   .timeline{margin-top:28px}
   .mcard{margin-top:28px}
   .ind-vis{margin-top:24px}
@@ -496,24 +503,26 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 <!-- LANES -->
 <section id="lanes" style="background:linear-gradient(180deg,#fff,#f7f9f5)">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Billing lanes</span><h2 style="margin-top:14px">Two lanes. One ad account desk.</h2><p class="muted" style="margin-top:12px">Meta reviews some businesses harder than others. Your category decides your lane.</p></div>
+    <div class="center"><span class="eyebrow">Billing lanes</span><h2 style="margin-top:14px">Your restriction risk decides how you pay.</h2><p class="muted" style="margin-top:10px">Low-risk businesses pay in ₹. Businesses Meta is more likely to restrict pay in $.</p></div>
     <div class="lanes">
       <article class="lane">
-        <div class="vis" aria-hidden="true"><div class="panelcard" style="width:100%;max-width:300px"><div style="display:flex;justify-content:space-between"><b class="strong">Top-up</b><span class="tagok">UPI</span></div><div class="v" style="margin:10px 0 4px">₹50,000</div><div class="muted" style="font-size:12px">Invoice #INV-2041 · Credited to NB-2742</div></div></div>
-        <h3><span class="cur">₹</span>INR Lane — Everyday businesses</h3>
-        <p class="muted" style="margin-top:10px">For businesses Meta rarely flags. Pay in rupees, with no forex markup and no international card.</p>
-        <div class="tags"><span>Local services</span><span>D2C & e-com</span><span>Education</span><span>Real estate</span><span>Clinics</span></div>
-        <p class="rails">Pay via <b>UPI · NEFT / IMPS</b> · invoice on every payment</p>
+        <div class="lane-top"><span class="risk low">Low restriction risk</span><span class="cur">₹</span></div>
+        <h3>Pay in INR</h3>
+        <div class="meter low" aria-hidden="true"><i></i></div>
+        <p class="muted">For businesses Meta rarely flags. No forex markup, no international card.</p>
+        <div class="tags"><span>Local services</span><span>D2C &amp; e-com</span><span>Education</span><span>Real estate</span><span>Clinics</span></div>
+        <p class="rails">Pay via <b>UPI · NEFT / IMPS</b> · invoice included</p>
       </article>
       <article class="lane usd">
-        <div class="vis" aria-hidden="true"><div class="panelcard" style="width:100%;max-width:300px"><div style="display:flex;justify-content:space-between"><b class="strong">Top-up</b><span class="tagok" style="background:#26a17b;color:#fff">USDT</span></div><div class="v" style="margin:10px 0 4px">$1,200.00</div><div class="muted" style="font-size:12px">TRC-20 · Credited to NB-2758</div></div></div>
-        <h3><span class="cur">$</span>USD Lane — High-scrutiny niches</h3>
-        <p class="muted" style="margin-top:10px">For categories that get stricter review and more frequent restrictions. These run on USD agency accounts with a longer trust history.</p>
-        <div class="tags"><span>Finance</span><span>Crypto education</span><span>Supplements</span><span>Info products</span><span>Dating apps</span></div>
+        <div class="lane-top"><span class="risk high">High restriction risk</span><span class="cur">$</span></div>
+        <h3>Pay in USD</h3>
+        <div class="meter high" aria-hidden="true"><i></i></div>
+        <p class="muted">For niches Meta reviews strictly, run on USD accounts with a longer trust history.</p>
+        <div class="tags"><span>Forex</span><span>Crypto</span><span>Gambling</span><span>Betting</span><span>CBD</span><span>Dating</span><span>Credit Repair</span><span>Debt Relief</span><span>Trading Signals</span><span>Investment Coaching</span></div>
         <p class="rails">Pay via <b>USDT · International transfer</b></p>
       </article>
     </div>
-    <div class="notice"><b>Restricted isn't the same as prohibited.</b> Every ad still has to follow Meta's Advertising Standards. We don't take scams, illegal products or misleading claims.</div>
+    <div class="notice"><b>Restricted isn't prohibited.</b> Every ad must still follow Meta's Advertising Standards. Some niches also need Meta's permission or a licence. We don't take scams, illegal products or misleading claims.</div>
   </div>
 </section>
 
