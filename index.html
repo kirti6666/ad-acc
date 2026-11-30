@@ -58,17 +58,19 @@ section{padding:72px 0}
 .hero .sub{max-width:620px;margin:18px auto 0;font-size:16.5px;color:var(--muted);text-wrap:balance}
 .hero h1 span{display:block;white-space:nowrap}
 .relief{font-style:normal;color:var(--green)}
-.promo{position:relative;max-width:680px;margin:30px auto 0;border-radius:var(--r);background:linear-gradient(100deg,#effcd6 0%,#d9f79b 55%,#a9e65a 100%);padding:22px 26px;text-align:left;display:grid;grid-template-columns:1fr 210px;gap:20px;box-shadow:0 20px 50px -20px rgba(80,140,20,.35)}
-.promo .big{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(13,92,53,.18)}
-.promo .big b{font-size:54px;line-height:1;font-weight:500;color:var(--green-d);letter-spacing:-.04em}
-.promo .big span{font-size:19px;font-weight:600;color:var(--green-d);line-height:1.3}
-.promo ul{list-style:none;display:grid;gap:7px;margin-top:12px;font-size:14px;color:var(--green-d);font-weight:500}
-.promo li{display:flex;align-items:center;gap:9px;line-height:1.3}
-.promo li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--green-d);color:var(--lime);font-size:10px;font-weight:700}
-.acct{background:#fff;border-radius:16px;padding:14px;font-size:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);align-self:center}
-.acct .row{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
-.acct .row b{color:var(--ink);font-weight:600}
-.dot-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1fbf63;margin-right:6px;box-shadow:0 0 0 3px #d3f5e0}
+/* hero highlight card: label pill on the border, one bold line, pain/gain chips, footer */
+.hl{position:relative;max-width:680px;margin:40px auto 0;padding:30px 30px 18px;border-radius:var(--r);background:linear-gradient(100deg,#f4fde3 0%,#e3f9b6 60%,#c9f07e 100%);border:1px solid #cbe89a;box-shadow:0 20px 50px -24px rgba(80,140,20,.35)}
+.hl-tag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:var(--green-d);color:var(--lime);font-size:12px;font-weight:600;letter-spacing:.12em;white-space:nowrap}
+.hl-tag i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.hl p{font-size:19px;font-weight:500;color:var(--ink);line-height:1.45}
+.hl p b{color:var(--green);font-weight:600}
+.hl-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hl-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:14.5px;font-weight:600}
+.hl-chips .no{background:#fde8eb;color:#b4233a;border:1px solid #f6c7cf}
+.hl-chips .yes{background:#fff;color:var(--green-d);border:1px solid #bfe3a0}
+.hl-chips .no::before{content:"✕"}
+.hl-chips .yes::before{content:"✓"}
+.hl small{display:block;margin-top:14px;font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--green)}
 .hero .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:26px}
 
 /* hero stage */
@@ -250,13 +252,11 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .hero h1{font-size:min(2.3rem,calc((100vw - 32px) / 13.8));line-height:1.2}
   .hero .sub{font-size:14px;line-height:1.55;margin-top:12px}
   .alert-pill{font-size:13px;margin-bottom:16px}
-  .promo{grid-template-columns:1fr;padding:20px;margin-top:28px}
-  .promo .big b{font-size:46px}
-  .promo .big span{font-size:16px}
-  .promo .big{justify-content:center}
-  .promo{width:fit-content;max-width:100%;margin-inline:auto;padding:16px 22px}
-  .promo ul{width:max-content;max-width:100%;margin-inline:auto}
-  .acct{display:none}
+  .hl{margin-top:32px;padding:26px 16px 14px}
+  .hl p{font-size:16px}
+  .hl-chips{gap:8px}
+  .hl-chips span{font-size:13px;padding:7px 11px}
+  .hl small{font-size:10.5px;letter-spacing:.1em}
   .hero .ctas{margin-top:24px;gap:10px}
   .stage{height:190px;margin-top:10px}
   .stage::before{top:70px}.stage::after{top:110px}
@@ -330,17 +330,11 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     <span class="alert-pill"><i></i>Ad account restricted again?</span>
     <h1><span>Stop Fighting Restrictions.</span> <span>Go Stress-Free.</span> <span><em class="relief">Get an Agency Ad Account.</em></span></h1>
     <p class="sub">Can't scale because you're stuck in the same restriction and appeal loop? Get a Nexus Bee agency ad account, keep your campaigns running, and get billed in the way that's most convenient for you.</p>
-    <div class="promo">
-      <div>
-        <div class="big"><b>0%</b><span>cut on your<br>ad top-ups</span></div>
-        <ul><li>Same-day handover</li><li>Replacement cover</li><li>Managed ads available</li></ul>
-      </div>
-      <div class="acct" aria-hidden="true">
-        <div class="row"><span>Account</span><b>NB-2741</b></div>
-        <div class="row"><span>Status</span><b><i class="dot-live"></i>Active</b></div>
-        <div class="row"><span>Lane</span><b>INR ₹</b></div>
-        <div class="row"><span>Shared to</span><b>Your BM</b></div>
-      </div>
+    <div class="hl">
+      <span class="hl-tag"><i></i>AGENCY AD ACCOUNT</span>
+      <p>Restricted again? Get a <b>fresh agency ad account</b> shared to your Business Manager <b>today</b>.</p>
+      <div class="hl-chips"><span class="no">No more appeal loops</span><span class="yes">Ads live again in hours</span></div>
+      <small>REPLACEMENT COVER INCLUDED · ACROSS INDIA</small>
     </div>
     <div class="ctas">
       <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">Get an Ad Account <span class="arr">↗</span></a>
