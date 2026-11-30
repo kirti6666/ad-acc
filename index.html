@@ -3,469 +3,612 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scalora — Meta Agency Ad Accounts & Managed Ads</title>
-<meta name="description" content="Agency Meta ad accounts billed in INR or USD. Run your ads yourself, or let our team run them.">
+<title>Nexus Bee — Meta Agency Ad Accounts & Managed Ads</title>
+<meta name="description" content="Agency Meta ad accounts billed in INR or USD. Run ads yourself, or let the Nexus Bee team manage them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0a0a0a; --paper:#ffffff; --grey:#f2f2f0; --mid:#8a8a8a;
-  --lime:#d6ff3d; --blue:#2633ff; --red:#ff3b24; --lilac:#cbb8ff;
-  --f:'Archivo','Helvetica Neue',Arial,sans-serif;
-  --pad:28px;
+  --ink:#0b0c0b; --text:#2b2f2c; --muted:#666b67; --line:#e7e9e6; --soft:#f5f6f4;
+  --green:#0a8f4c; --green-d:#0d5c35; --lime:#c9f26b; --lime-2:#e9fbc4;
+  --cream:#f7f3ea; --dark:#151815;
+  --r:24px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:400 16px/1.55 'DM Sans',Arial,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+h3{font-size:1.4rem;letter-spacing:-.015em;line-height:1.2}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+section{padding:110px 0}
 
-/* type */
-.xs{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.display{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
-.wide{font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
-.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
-.u:hover{background-size:100% 1px}
-.px{padding-inline:var(--pad)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 8px 0 22px;border-radius:14px;font-weight:500;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark .arr{width:34px;height:34px;border-radius:9px;background:var(--lime);color:var(--ink);display:grid;place-items:center}
+.btn-line{border:1px solid var(--ink);padding:0 22px;color:var(--ink)}
+.btn-sm{height:42px;padding:0 18px;border-radius:12px;font-size:14.5px}
+.link{color:var(--green);font-weight:500;display:inline-flex;gap:6px;align-items:center;transition:gap .2s}
+.link:hover{gap:10px}
 
-/* announcement */
-.announce{background:var(--ink);color:var(--paper);overflow:hidden;height:34px;display:flex;align-items:center}
-.announce .track{display:flex;gap:56px;width:max-content;animation:run 40s linear infinite;white-space:nowrap}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:44px;max-width:1320px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:23px;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:16px;color:#4a4f4b}
+.nav ul a:hover{color:var(--ink)}
+.nav .act{margin-left:auto;display:flex;gap:10px}
+
+/* hero */
+.hero{padding:70px 0 0;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);max-width:1060px;margin:0 auto}
+.promo{position:relative;max-width:680px;margin:44px auto 0;border-radius:var(--r);background:linear-gradient(100deg,#effcd6 0%,#d9f79b 55%,#a9e65a 100%);padding:28px 32px 24px;text-align:left;display:grid;grid-template-columns:1fr 210px;gap:20px;box-shadow:0 20px 50px -20px rgba(80,140,20,.35)}
+.promo .big{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(13,92,53,.18)}
+.promo .big b{font-size:64px;line-height:1;font-weight:500;color:var(--green-d);letter-spacing:-.04em}
+.promo .big span{font-size:19px;font-weight:600;color:var(--green-d);line-height:1.3}
+.promo ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--green-d);font-weight:500}
+.promo li::before{content:"✓";margin-right:7px;font-weight:700}
+.acct{background:#fff;border-radius:16px;padding:14px;font-size:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);align-self:center}
+.acct .row{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
+.acct .row b{color:var(--ink);font-weight:600}
+.dot-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1fbf63;margin-right:6px;box-shadow:0 0 0 3px #d3f5e0}
+.hero .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+/* hero stage */
+.stage{position:relative;height:330px;margin-top:30px}
+.stage::before{content:"";position:absolute;left:-10%;right:-10%;top:120px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(169,230,90,.55),rgba(201,242,107,.25) 60%,transparent 100%);filter:blur(10px)}
+.stage::after{content:"";position:absolute;left:-5%;right:-5%;top:170px;height:600px;border-radius:50%;border-top:2px solid rgba(10,143,76,.25)}
+.float{position:absolute;background:#fff;border-radius:18px;box-shadow:0 18px 40px -16px rgba(20,60,20,.3);padding:14px 16px;text-align:left;font-size:13px;animation:bob 6s ease-in-out infinite;z-index:1}
+.float:nth-child(2){animation-delay:-2s}.float:nth-child(3){animation-delay:-4s}.float:nth-child(4){animation-delay:-1s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.f-a{left:6%;top:80px;width:220px}
+.f-b{left:50%;top:40px;width:270px;animation-name:bobc;transform:translateX(-50%)}
+@keyframes bobc{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+.f-c{right:6%;top:70px;width:240px}
+.f-d{left:27%;top:200px;width:190px}
+.f-e{right:25%;top:210px;width:200px}
+.k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.v{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.up{color:var(--green);font-size:12px;font-weight:600}
+.bubble{background:#dcf8c6;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:12.5px;color:#1c2b1f;margin-top:6px}
+.shield{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--lime),#7fd34a);display:grid;place-items:center;margin-bottom:8px}
+.strong{font-weight:600;color:var(--ink)}
+
+/* strip */
+.strip{background:linear-gradient(180deg,var(--cream),#fbfaf6 70%,#eef9df);padding:46px 0 52px;position:relative;z-index:2}
+.strip p{font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--green);text-transform:uppercase;text-align:center;margin-bottom:28px}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq .t{display:flex;gap:64px;width:max-content;animation:run 36s linear infinite;font-size:22px;font-weight:700;letter-spacing:-.03em;color:#9aa19b;white-space:nowrap}
 @keyframes run{to{transform:translateX(-50%)}}
 
-/* header */
-header{position:sticky;top:0;z-index:40;background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;border-bottom:1px solid transparent;transition:border-color .2s}
-header.scrolled{border-color:var(--ink)}
-header nav{display:flex;gap:22px;align-items:center}
-header nav.right{justify-content:flex-end}
-.logo{font-weight:900;font-stretch:125%;font-size:26px;letter-spacing:-.04em;text-transform:uppercase}
-.chat-pill{background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:999px}
-.chat-pill:hover{background:var(--blue)}
+/* statement */
+.statement{position:relative;padding:150px 0;text-align:center;overflow:hidden}
+.statement::before,.statement::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(169,230,90,.45),transparent);top:40%}
+.statement::before{left:-260px}.statement::after{right:-260px}
+.statement h2{font-size:clamp(2.4rem,5vw,3.8rem);max-width:640px;margin:0 auto;position:relative;z-index:1}
+.mini{position:absolute;background:#fff;border-radius:18px;box-shadow:0 14px 34px -14px rgba(0,0,0,.2);padding:12px 14px;font-size:12px;text-align:left;border:6px solid var(--lime-2)}
+.m1{left:15%;top:60px;width:170px}.m2{right:14%;top:70px;width:170px}.m3{left:6%;bottom:80px;width:170px}.m4{right:8%;bottom:70px;width:150px}
 
-/* hero split */
-.hero{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 98px);min-height:560px}
-.panel{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
-.panel.a{background:var(--lime)}
-.panel.b{background:var(--blue);color:var(--paper)}
-.panel .top{display:flex;justify-content:space-between}
-.panel h2{font-size:clamp(4.5rem,13vw,13rem);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.panel:hover h2{transform:translateY(-10px)}
-.panel .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.panel p{max-width:330px;font-size:15px;line-height:1.45}
-.shop{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--paper);white-space:nowrap}
-.panel.b .shop{background:var(--paper);color:var(--ink)}
-.shop:hover{transform:scale(1.04)}
-.shop{transition:transform .2s}
-.sticker{position:absolute;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-stretch:62%;font-size:20px;line-height:.95;text-transform:uppercase;animation:spin 14s linear infinite}
-.panel.a .sticker{right:12%;top:30%;background:var(--ink);color:var(--lime)}
-.panel.b .sticker{right:10%;top:22%;background:var(--red);color:var(--paper)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-title{position:absolute;left:0;right:0;pointer-events:none}
+/* tabs */
+.pills{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#fff;flex-wrap:wrap;justify-content:center}
+.pills button{padding:9px 18px;border-radius:999px;font-size:15px;color:#4a4f4b}
+.pills button[aria-selected="true"]{background:var(--ink);color:#fff}
+.pills.green button[aria-selected="true"]{background:var(--lime);color:var(--ink)}
+[data-panel][hidden]{display:none!important}
 
-/* intro statement */
-.intro{padding:96px var(--pad) 72px;display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:end}
-.intro h1{font-size:clamp(2.6rem,6vw,6rem)}
-.intro h1 em{font-style:normal;color:var(--blue)}
-
-/* category chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 var(--pad) 22px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;border:1px solid var(--ink);padding:9px 16px;border-radius:999px}
-.chips a:hover,.chips a.on{background:var(--ink);color:var(--paper)}
-
-/* product grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-.prod{display:flex;flex-direction:column}
-.shot{position:relative;aspect-ratio:3/4;overflow:hidden}
-.face,.back{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.back{background:var(--ink);color:var(--paper);opacity:0;z-index:1}
-.prod:hover .back,.prod:focus-within .back{opacity:1}
-.prod:hover .face{transform:scale(1.04)}
-.back ul{list-style:none;display:grid;gap:10px;font-size:14px}
-.back li{border-bottom:1px solid #333;padding-bottom:10px}
-.tagline{align-self:flex-start;background:var(--paper);color:var(--ink);padding:5px 9px}
-.face .big{font-size:clamp(5rem,11vw,10rem)}
-.f1{background:var(--lime)} .f2{background:var(--blue);color:var(--paper)} .f3{background:var(--red);color:var(--paper)} .f4{background:var(--lilac)}
-.stack{position:relative;height:55%;margin:auto 0}
-.stack i{position:absolute;left:50%;width:58%;aspect-ratio:1.6;border:2px solid currentColor;background:var(--blue);border-radius:10px;transform:translateX(-50%)}
-.stack i:nth-child(1){top:0;transform:translateX(-62%) rotate(-8deg)}
-.stack i:nth-child(2){top:18%;transform:translateX(-50%) rotate(3deg)}
-.stack i:nth-child(3){top:36%;transform:translateX(-40%) rotate(-2deg);background:var(--paper)}
-.meta{padding:14px 12px 30px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start}
-.meta .name{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
-.meta .price{font-size:13px}
-.meta .sub{color:var(--mid);font-size:13px}
-.swatch{display:flex;gap:6px;grid-column:1/-1;margin-top:8px}
-.swatch button{width:30px;height:22px;border:1px solid #ccc;font-size:11px;font-weight:700}
-.swatch button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.add{grid-column:1/-1;margin-top:10px;display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:10px}
-.add:hover{color:var(--blue)}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:44px}
+.b{border-radius:var(--r);padding:30px;overflow:hidden;position:relative;min-height:360px;display:flex;flex-direction:column;background:var(--soft)}
+.b p{color:#454a46;margin-top:10px;max-width:440px;font-size:15.5px}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}
+.g-blue{background:linear-gradient(135deg,#bfe3fb,#e6f4fd 60%,#f1f8fd)}
+.g-pink{background:linear-gradient(135deg,#fbd0da,#fde8ed)}
+.g-lime{background:linear-gradient(135deg,#e9fbc4,#c9f26b)}
+.g-mint{background:linear-gradient(160deg,#f3f5f2,#e3f6ea)}
+.b .vis{margin-top:auto;padding-top:24px}
+.phone{width:230px;margin:0 auto -60px;background:#111;border-radius:34px;padding:9px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.screen{background:#fff;border-radius:26px;padding:14px;min-height:280px;font-size:12px}
+.screen .bar{display:flex;justify-content:space-between;align-items:center;background:var(--green-d);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.screen .item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;color:var(--ink);box-shadow:0 4px 14px -6px rgba(0,0,0,.15);display:inline-flex;align-items:center;gap:8px}
+.chip i{width:24px;height:24px;border-radius:7px;background:var(--green-d);display:inline-block}
+.panelcard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.2);font-size:13.5px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+.opt.on{background:var(--green-d);color:#fff;border-color:var(--green-d)}
+.darkcard{background:linear-gradient(160deg,#1d3a2a,#0f1f16);color:#fff;border-radius:16px;padding:18px;width:min(260px,100%)}
+.darkcard .v{color:#fff}
+.tagok{display:inline-block;background:var(--lime);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
 
 /* lanes */
-.lanes-head{padding:110px var(--pad) 36px}
-.lanes-head h2{font-size:clamp(3.4rem,10vw,10rem)}
-.lanes{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.lane{padding:var(--pad);min-height:640px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.lane.inr{background:var(--grey)}
-.lane.usd{background:var(--ink);color:var(--paper)}
-.lane .glyph{position:absolute;right:-2%;bottom:-14%;font-size:clamp(18rem,38vw,34rem);line-height:1;font-weight:900;font-stretch:62%;opacity:1;pointer-events:none}
-.lane.inr .glyph{color:var(--lime)} .lane.usd .glyph{color:var(--blue)}
-.lane > *{position:relative}
-.lane h3{font-size:clamp(2.2rem,4vw,3.4rem);margin:14px 0 18px}
-.lane p{max-width:420px;font-size:16px}
-.cats{display:flex;flex-wrap:wrap;gap:6px;max-width:440px;margin-top:22px}
-.cats span{border:1px solid currentColor;border-radius:999px;padding:6px 12px}
-.rails{margin-top:22px}
-.note{padding:22px var(--pad);background:var(--red);color:var(--paper);display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
-.note b{font-weight:900;font-stretch:62%;font-size:28px;text-transform:uppercase;line-height:1}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.lane{border:1px solid var(--line);border-radius:var(--r);padding:32px;background:#fff}
+.lane .vis{background:var(--soft);border-radius:18px;padding:22px;margin-bottom:24px;min-height:200px;display:flex;align-items:center;justify-content:center}
+.lane h3{display:flex;align-items:center;gap:10px}
+.cur{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--lime);color:var(--ink)}
+.lane.usd .cur{background:var(--ink);color:var(--lime)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:#4a4f4b;background:#fff}
+.rails{font-size:14px;color:var(--muted)}
+.rails b{color:var(--ink);font-weight:600}
+.notice{margin-top:20px;border-radius:18px;background:var(--cream);padding:18px 22px;font-size:14.5px;color:#4a4f4b}
+.notice b{color:var(--ink)}
 
-/* swipe row */
-.row-head{display:flex;justify-content:space-between;align-items:flex-end;padding:110px var(--pad) 28px}
-.row-head h2{font-size:clamp(2.6rem,6vw,5.6rem)}
-.arrows{display:flex;gap:8px}
-.arrows button{width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;font-size:18px}
-.arrows button:hover{background:var(--ink);color:var(--paper)}
-.swipe{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,28vw,400px);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-left:var(--pad);scroll-padding-left:var(--pad)}
-.swipe::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:start;aspect-ratio:4/5;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
-.card .n{font-size:clamp(5rem,9vw,8rem)}
-.card h3{font-size:22px;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:10px}
-.card p{font-size:14px;max-width:300px}
-.c1{background:var(--grey)} .c2{background:var(--lime)} .c3{background:var(--ink);color:var(--paper)} .c4{background:var(--lilac)} .c5{background:var(--blue);color:var(--paper)} .c6{background:var(--red);color:var(--paper)}
+/* recovery */
+.recover{text-align:center}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:44px auto 0}
+.step{border-radius:20px;padding:22px;text-align:left}
+.step:nth-child(1){background:#fde9ec}.step:nth-child(2){background:#fff7dc}.step:nth-child(3){background:var(--lime-2)}
+.step .k{margin-bottom:6px}
+.step b{display:block;color:var(--ink);font-size:18px;font-weight:600;margin-bottom:4px}
+.step p{font-size:14px;color:#4a4f4b}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin:0 var(--pad)}
-.steps div{padding:22px 22px 0 0}
-.steps div + div{border-left:1px solid var(--ink);padding-left:22px}
-.steps .n{font-size:clamp(4rem,7vw,6.4rem);display:block;margin-bottom:18px}
-.steps h3{font-size:18px;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:6px}
-.steps p{font-size:14px;color:#444;max-width:260px}
+/* managed */
+.managed{background:linear-gradient(180deg,#fff,#f6fbe9 40%,#fbfbf3)}
+.mcard{max-width:960px;margin:44px auto 0;border-radius:var(--r);background:linear-gradient(135deg,#f1fbe1,#fff);border:1px solid #e3efcf;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.mcard ul{list-style:none;margin:18px 0 22px;display:grid;gap:10px}
+.mcard li{padding-left:26px;position:relative;font-size:15px}
+.mcard li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 4px #fff,0 0 0 1px var(--green)}
+.report{background:#fff;border-radius:18px;box-shadow:0 20px 44px -18px rgba(0,0,0,.25);overflow:hidden;font-size:13px}
+.report .hd{background:var(--green-d);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.report .rw{display:flex;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--line)}
+.prog{height:8px;border-radius:9px;background:var(--line);margin:12px 16px 16px;overflow:hidden}
+.prog i{display:block;height:100%;width:76%;background:var(--green);border-radius:9px}
 
-/* compare */
-.cmp{margin:0 var(--pad);overflow-x:auto}
-.cmp table{width:100%;min-width:680px;border-collapse:collapse}
-.cmp th,.cmp td{text-align:left;padding:16px 12px;border-bottom:1px solid #ddd;font-size:14px;vertical-align:top}
-.cmp th{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);border-bottom:1px solid var(--ink)}
-.cmp td:first-child{font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
-.cmp .us{background:var(--lime);font-weight:600}
-.cmp th.us{color:var(--ink)}
+/* industries */
+.ind-vis{margin-top:36px;border-radius:var(--r);height:420px;position:relative;overflow:hidden}
+.ind-vis .ui{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(320px,80%);display:grid;gap:10px}
+.ind-vis .big{position:absolute;left:6%;bottom:8%;font-size:clamp(4rem,10vw,8rem);font-weight:700;letter-spacing:-.06em;line-height:.9;color:rgba(255,255,255,.75)}
+.ind-1{background:linear-gradient(120deg,#e8a86b,#f6d29f 50%,#f8e9cf)}
+.ind-2{background:linear-gradient(120deg,#7b6be6,#b9adf7 55%,#e5e0fd)}
+.ind-3{background:linear-gradient(120deg,#4ba4e0,#a7d6f5 55%,#e4f3fd)}
+.ind-4{background:linear-gradient(120deg,#37b26c,#9fe0b9 55%,#e1f7ea)}
+.ind-5{background:linear-gradient(120deg,#1c2a22,#3d5a48 55%,#87a493)}
+.ind-txt{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px;align-items:start}
+.ind-txt h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.ind-txt .tags{margin:14px 0 0}
 
-/* big marquee */
-.mq{overflow:hidden;border-block:1px solid var(--ink);margin-top:110px;padding:14px 0}
-.mq .track{display:flex;width:max-content;animation:run 22s linear infinite;font-size:clamp(4rem,10vw,9rem);white-space:nowrap}
-.mq span{padding-right:.4em}
-.mq span:nth-child(even){color:var(--blue)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.plan{border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;background:#fff}
+.plan.hl{background:linear-gradient(160deg,#f1fbe1,#fff 60%);border-color:#cfe8a8}
+.plan .price{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);margin:16px 0 2px}
+.plan .price small{display:block;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:4px}
+.plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;font-size:15px}
+.plan li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan .btn-dark{padding:0 22px}
+.pill-tag{display:inline-block;background:var(--lime);color:var(--ink);font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+#pricing[data-lane="inr"] .usd-v,#pricing[data-lane="usd"] .inr-v{display:none}
 
 /* faq */
-.faq{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding:110px var(--pad) 40px}
-.faq h2{font-size:clamp(2.6rem,6vw,5.6rem);position:sticky;top:90px;align-self:start}
-.faq details{border-top:1px solid var(--ink)}
-.faq details:last-child{border-bottom:1px solid var(--ink)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+.faq{max-width:860px;margin:44px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:500;color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;line-height:1;transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 40px 22px 0;color:#444;max-width:640px}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0c0b' stroke-width='2'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--lime)}
+.faq details p{padding:0 48px 22px 0;color:#4a4f4b}
 
-/* cta + footer */
-.cta{margin:80px var(--pad) 0;background:var(--blue);color:var(--paper);padding:56px var(--pad);display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:end}
-.cta h2{font-size:clamp(3rem,8vw,8rem)}
-.cta .btns{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.cta .shop{background:var(--lime);color:var(--ink)}
-.cta .ghost{border:1px solid var(--paper);padding:14px 22px;border-radius:999px}
-footer{padding:56px var(--pad) 0}
-.foot-links{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:40px}
-.foot-links div{display:grid;gap:8px;align-content:start}
-.foot-links .xs.h{color:var(--mid);margin-bottom:6px}
-.legal{font-size:12px;color:var(--mid);max-width:760px;padding-bottom:24px}
-.wordmark{font-size:15.4vw;font-weight:900;font-stretch:125%;letter-spacing:-.06em;line-height:.74;text-transform:uppercase;white-space:nowrap;margin-left:-.04em;padding-bottom:2vw}
+/* dark footer */
+.dark{background:var(--dark);color:#cfd3cf;padding:80px 0 30px;margin-top:40px}
+.cta{border-radius:28px;background:radial-gradient(600px 300px at 85% 0%,#25c06d,transparent 70%),linear-gradient(135deg,#0a8f4c,#066b38);color:#fff;padding:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.cta h2{color:#fff}
+.cta ul{list-style:none;display:grid;gap:8px;margin-top:18px;font-size:15px;color:#dff5e8}
+.cta li::before{content:"✓";margin-right:10px;color:var(--lime);font-weight:700}
+.cta .ctas{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cta .btn-line{border-color:#fff;color:#fff}
+.cta .phones{font-size:14px;color:#dff5e8}
+.cta .phones a{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:72px;font-size:14px}
+.cols h4{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7d837e;margin-bottom:14px}
+.cols a{display:block;padding:4px 0;color:#d9ddd9}
+.cols a:hover{color:#fff}
+.legal{border-top:1px solid #2a2e2a;margin-top:56px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#7d837e}
 
-.wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:13px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.wa svg{width:18px;height:18px;fill:currentColor}
-.wa:hover{background:#1fb455}
-.wa{transition:opacity .3s,transform .3s}
-body:not(.past-hero) .wa{opacity:0;transform:translateY(12px);pointer-events:none}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(37,211,102,.6)}
+.wa svg{width:28px;height:28px;fill:#fff}
 
-@media (max-width:980px){
-  :root{--pad:18px}
-  .hero{grid-template-columns:1fr;height:auto}
-  .panel{min-height:72svh}
-  .intro,.faq,.cta{grid-template-columns:1fr}
-  .faq h2{position:static}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .lanes{grid-template-columns:1fr}
-  .lane{min-height:540px}
-  .steps{grid-template-columns:1fr 1fr}
-  .steps div:nth-child(3){border-left:0;padding-left:0}
-  .steps div:nth-child(n+3){border-top:1px solid var(--ink);margin-top:22px}
-  .foot-links{grid-template-columns:1fr 1fr}
-  header nav.left{display:none}
-  header{grid-template-columns:auto 1fr}
+@media (max-width:1060px){
+  .nav ul{display:none}
+  .bento .s7,.bento .s5,.bento .s6{grid-column:span 12}
+  .lanes,.mcard,.ind-txt,.plans,.cta{grid-template-columns:1fr}
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .f-d,.f-e,.m3,.m4{display:none}
 }
-@media (max-width:560px){
-  :root{--pad:16px}
-  header nav.right a:not(.chat-pill){display:none}
-  .panel .bottom{flex-direction:column;align-items:flex-start}
-  .sticker{width:92px;height:92px;font-size:16px}
-  .row-head .arrows{display:none}
-  .steps{grid-template-columns:1fr}
-  .steps div,.steps div + div{border-left:0;padding-left:0}
-  .steps div + div{border-top:1px solid var(--ink);margin-top:22px}
-  .meta .price{grid-column:1/-1}
-  .wa span{display:none}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:80px 0}
+  .nav .act .btn-line{display:none}
+  .logo{font-size:20px}
+  .promo{grid-template-columns:1fr;padding:22px}
+  .promo .big b{font-size:48px}
+  .stage{height:260px}
+  .f-a{left:2%;width:170px;top:110px}.f-c{right:2%;width:170px;top:130px}.f-b{width:230px;top:10px}
+  .statement{padding:110px 0}
+  .m1,.m2{display:none}
+  .timeline{grid-template-columns:1fr}
+  .mcard,.cta{padding:26px}
+  .ind-vis{height:340px}
+  .ind-vis .ui{right:5%;top:auto;bottom:6%;transform:none}
+  .ind-vis .big{top:8%;bottom:auto}
+  .b{padding:24px;min-height:300px}
+  .hero .ctas .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<div class="announce xs" aria-label="Highlights">
-  <div class="track">
-    <span>Same-day handover</span><span>Pay in ₹ or $</span><span>0% cut on top-ups</span><span>Free replacement cover</span><span>Real humans on WhatsApp</span><span>Same-day handover</span><span>Pay in ₹ or $</span><span>0% cut on top-ups</span><span>Free replacement cover</span><span>Real humans on WhatsApp</span>
-    <span aria-hidden="true">Same-day handover</span><span aria-hidden="true">Pay in ₹ or $</span><span aria-hidden="true">0% cut on top-ups</span><span aria-hidden="true">Free replacement cover</span><span aria-hidden="true">Real humans on WhatsApp</span><span aria-hidden="true">Same-day handover</span><span aria-hidden="true">Pay in ₹ or $</span><span aria-hidden="true">0% cut on top-ups</span><span aria-hidden="true">Free replacement cover</span><span aria-hidden="true">Real humans on WhatsApp</span>
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1.5l11.7 6.75v13.5L15 28.5 3.3 21.75V8.25z" fill="#0a8f4c"/><path d="M15 8l6 3.5v7L15 22l-6-3.5v-7z" fill="#c9f26b"/><path d="M15 12.2l2.4 1.4v2.8L15 17.8l-2.4-1.4v-2.8z" fill="#0d5c35"/></svg>Nexus Bee</a>
+    <ul>
+      <li><a href="#products">Ad Accounts</a></li>
+      <li><a href="#managed">Managed Ads</a></li>
+      <li><a href="#lanes">₹ / $ Lanes</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="act">
+      <a class="btn btn-dark btn-sm" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">Get an Account</a>
+      <a class="btn btn-line btn-sm" href="tel:+919356372353">Call us</a>
+    </div>
   </div>
-</div>
-
-<header class="px" id="top">
-  <nav class="left xs"><a class="u" href="#shop">Accounts</a><a class="u" href="#lanes">₹ / $</a><a class="u" href="#why">Why us</a><a class="u" href="#how">How it works</a></nav>
-  <a href="#" class="logo">Scalora</a>
-  <nav class="right xs"><a class="u" href="#faq">FAQ</a><a class="chat-pill" href="#contact" data-wa="Hi! I want a Meta agency ad account.">Chat ↗</a></nav>
 </header>
 
 <main>
-<!-- HERO: two services, split like a two-collection storefront -->
+<!-- HERO -->
 <section class="hero">
-  <a class="panel a" href="#contact" data-wa="Hi! I want Ad Account Access (self-serve).">
-    <div class="top xs"><span>01 — Self-serve</span><span>For media buyers</span></div>
-    <div class="sticker">Live<br>same<br>day</div>
-    <h2 class="display">You<br>run it.</h2>
-    <div class="bottom">
-      <p>An agency Meta ad account, shared to your Business Manager. You keep full control of your pixel, campaigns and budgets.</p>
-      <span class="shop xs">Get account →</span>
+  <div class="wrap">
+    <h1>Scale Your Meta Ads on Agency Accounts Built to Spend. Pay in ₹ or $.</h1>
+    <div class="promo">
+      <div>
+        <div class="big"><b>0%</b><span>cut on your<br>ad top-ups</span></div>
+        <ul><li>Same-day handover</li><li>Replacement cover</li><li>Managed ads available</li></ul>
+      </div>
+      <div class="acct" aria-hidden="true">
+        <div class="row"><span>Account</span><b>NB-2741</b></div>
+        <div class="row"><span>Status</span><b><i class="dot-live"></i>Active</b></div>
+        <div class="row"><span>Lane</span><b>INR ₹</b></div>
+        <div class="row"><span>Shared to</span><b>Your BM</b></div>
+      </div>
     </div>
-  </a>
-  <a class="panel b" href="#contact" data-wa="Hi! I want my ads managed by your team.">
-    <div class="top xs"><span>02 — Done-for-you</span><span>For founders</span></div>
-    <div class="sticker">Ads<br>handled</div>
-    <h2 class="display">We<br>run it.</h2>
-    <div class="bottom">
-      <p>We provide the account and our media buyers run your ads: strategy, creatives, launches and daily optimisation.</p>
-      <span class="shop xs">Book a call →</span>
+    <div class="ctas">
+      <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">Get an Ad Account <span class="arr">↗</span></a>
+      <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! I want my ads managed by your team.">Get Ads Managed</a>
     </div>
-  </a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="float f-a"><div class="k">WhatsApp · Nexus Bee</div><div class="bubble">Your agency account is live and shared to your BM ✓</div></div>
+    <div class="float f-b"><div class="k">Daily spend</div><div class="v">₹86,400 <span class="up">▲ 18%</span></div>
+      <svg viewBox="0 0 240 50" style="width:100%;height:50px;margin-top:6px"><defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0a8f4c" stop-opacity=".25"/><stop offset="1" stop-color="#0a8f4c" stop-opacity="0"/></linearGradient></defs><path d="M0 40 C30 36 40 22 70 26 S110 38 140 22 S190 8 240 6 V50 H0Z" fill="url(#gA)"/><path d="M0 40 C30 36 40 22 70 26 S110 38 140 22 S190 8 240 6" fill="none" stroke="#0a8f4c" stroke-width="2"/></svg></div>
+    <div class="float f-c"><div class="shield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d5c35" stroke-width="2.4"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="k">Replacement cover</div><div class="strong">Backup account ready</div></div>
+    <div class="float f-d"><div class="k">Top-up</div><div class="strong">UPI · ₹50,000</div><div class="up">Credited to ad spend</div></div>
+    <div class="float f-e"><div class="k">USD lane</div><div class="strong">USDT · $1,200</div><div class="up">Account NB-2758 live</div></div>
+  </div>
 </section>
 
-<section class="intro">
-  <span class="xs">Meta agency ad accounts<br>Billed in INR or USD</span>
-  <h1 class="wide">Run Meta ads without the <em>account drama.</em></h1>
-</section>
+<!-- STRIP -->
+<div class="strip">
+  <p>Built for advertisers across every category</p>
+  <div class="marq" aria-hidden="true"><div class="t">
+    <span>D2C Brands</span><span>E-commerce</span><span>Performance Agencies</span><span>Coaching</span><span>Real Estate</span><span>EdTech</span><span>Mobile Apps</span><span>Local Clinics</span><span>Info Products</span><span>Lead Gen</span>
+    <span>D2C Brands</span><span>E-commerce</span><span>Performance Agencies</span><span>Coaching</span><span>Real Estate</span><span>EdTech</span><span>Mobile Apps</span><span>Local Clinics</span><span>Info Products</span><span>Lead Gen</span>
+  </div></div>
+</div>
 
-<!-- SHOP GRID — PLACEHOLDER PRICES: replace with your real ones -->
-<section id="shop">
-  <nav class="chips xs" aria-label="Filter">
-    <a class="on" href="#shop">All</a><a href="#lanes">₹ INR accounts</a><a href="#lanes">$ USD accounts</a><a href="#shop">Packs</a><a href="#shop">Managed ads</a><a href="#contact" data-wa="Hi! I run an agency.">For agencies</a>
-  </nav>
-  <div class="grid">
-    <article class="prod" data-inr="₹1,999" data-usd="$49">
-      <div class="shot">
-        <div class="face f1"><span class="tagline xs">Bestseller</span><span class="big display">×1</span><span class="xs">One account. Your rules.</span></div>
-        <div class="back"><span class="xs">What's included</span><ul><li>Agency Meta ad account</li><li>Shared to your BM</li><li>Top up in ₹ or $</li><li>Replacement cover</li><li>WhatsApp support</li></ul></div>
-      </div>
-      <div class="meta">
-        <span class="name">Account access</span><span class="price" data-price>₹1,999</span>
-        <span class="sub">1 agency ad account · one-time</span>
-        <div class="swatch" role="group" aria-label="Billing lane"><button aria-pressed="true" data-lane="inr">₹</button><button aria-pressed="false" data-lane="usd">$</button></div>
-        <a class="add xs" href="#contact" data-wa="Hi! I want the Account Access plan."><span>Order on WhatsApp</span><span>+</span></a>
-      </div>
-    </article>
-    <article class="prod" data-inr="₹4,999" data-usd="$129">
-      <div class="shot">
-        <div class="face f2"><span class="tagline xs">Save 15%</span><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div><span class="xs">Test, split, back up.</span></div>
-        <div class="back"><span class="xs">What's included</span><ul><li>3 agency ad accounts</li><li>Everything in Access</li><li>Priority replacements</li><li>Higher limits on request</li></ul></div>
-      </div>
-      <div class="meta">
-        <span class="name">Scale pack</span><span class="price" data-price>₹4,999</span>
-        <span class="sub">3 agency ad accounts · one-time</span>
-        <div class="swatch" role="group" aria-label="Billing lane"><button aria-pressed="true" data-lane="inr">₹</button><button aria-pressed="false" data-lane="usd">$</button></div>
-        <a class="add xs" href="#contact" data-wa="Hi! I want the Scale Pack (3 accounts)."><span>Order on WhatsApp</span><span>+</span></a>
-      </div>
-    </article>
-    <article class="prod" data-inr="₹14,999/mo" data-usd="$299/mo">
-      <div class="shot">
-        <div class="face f3"><span class="tagline xs">Most chosen</span><span class="big display">We<br>run<br>it.</span><span class="xs">Account + media buyer</span></div>
-        <div class="back"><span class="xs">What's included</span><ul><li>Agency account included</li><li>Dedicated media buyer</li><li>Creative &amp; audience testing</li><li>Weekly WhatsApp reports</li><li>Ad copy checked against policy</li></ul></div>
-      </div>
-      <div class="meta">
-        <span class="name">Managed growth</span><span class="price" data-price>₹14,999/mo</span>
-        <span class="sub">+ ad spend · cancel anytime</span>
-        <div class="swatch" role="group" aria-label="Billing lane"><button aria-pressed="true" data-lane="inr">₹</button><button aria-pressed="false" data-lane="usd">$</button></div>
-        <a class="add xs" href="#contact" data-wa="Hi! I want the Managed Growth plan."><span>Order on WhatsApp</span><span>+</span></a>
-      </div>
-    </article>
-    <article class="prod" data-inr="Custom" data-usd="Custom">
-      <div class="shot">
-        <div class="face f4"><span class="tagline xs">Agencies</span><span class="big display">10+</span><span class="xs">Bulk &amp; white-label</span></div>
-        <div class="back"><span class="xs">What's included</span><ul><li>10+ agency accounts</li><li>Volume pricing</li><li>White-label for your clients</li><li>Dedicated account manager</li></ul></div>
-      </div>
-      <div class="meta">
-        <span class="name">Agency bulk</span><span class="price" data-price>Custom</span>
-        <span class="sub">Quote within the hour</span>
-        <div class="swatch" role="group" aria-label="Billing lane"><button aria-pressed="true" data-lane="inr">₹</button><button aria-pressed="false" data-lane="usd">$</button></div>
-        <a class="add xs" href="#contact" data-wa="Hi! I need 10+ accounts / agency setup."><span>Get a quote</span><span>+</span></a>
-      </div>
-    </article>
+<!-- STATEMENT -->
+<div class="statement">
+  <div class="mini m1" aria-hidden="true"><div class="k">Accounts live</div><div class="strong">NB-2741 · NB-2742</div></div>
+  <div class="mini m2" aria-hidden="true"><div class="k">Media buyer</div><div class="strong">Creative test #4 launched</div></div>
+  <div class="mini m3" aria-hidden="true"><div class="k">Spend limit</div><div class="strong">High-limit tier</div></div>
+  <div class="mini m4" aria-hidden="true"><div class="k">Support</div><div class="strong">Replied in 2 min</div></div>
+  <h2>Ad accounts and ad management, in one place.</h2>
+</div>
+
+<!-- PRODUCTS: tabs + bento -->
+<section id="products" style="padding-top:20px" data-tabs>
+  <div class="wrap center">
+    <div class="pills" role="tablist" aria-label="Services">
+      <button role="tab" aria-selected="true" data-tab="self">Ad Account Access</button>
+      <button role="tab" aria-selected="false" data-tab="managed">Account + Managed Ads</button>
+    </div>
+    <h2 style="margin-top:28px">Every way you want to run Meta ads.<br>Yourself, or with our team.</h2>
+  </div>
+  <div class="wrap">
+    <div class="bento" data-panel="self">
+      <article class="b g-blue s7">
+        <h3>Agency Ad Account</h3>
+        <p>A Meta ad account opened under an agency setup, with more trust and spend headroom than a fresh personal account. It's shared straight into your Business Manager.</p>
+        <div class="vis"><div class="phone" aria-hidden="true"><div class="screen">
+          <div class="bar"><span>Ads Manager</span><b>₹1,24,500</b></div>
+          <div class="item"><span>Diwali Sale — Conv.</span><b class="up">Active</b></div>
+          <div class="item"><span>Lead Gen — Real estate</span><b class="up">Active</b></div>
+          <div class="item"><span>Retarget 7d</span><b class="up">Active</b></div>
+          <div class="item"><span>Broad — Creative test</span><span class="muted">Learning</span></div>
+        </div></div></div>
+      </article>
+      <article class="b s5">
+        <h3>Top up in ₹ or $</h3>
+        <p>Pay in the currency your lane uses. Every rupee or dollar goes to ad spend, and our fee is flat and agreed upfront.</p>
+        <div class="vis chips" aria-hidden="true"><span class="chip"><i></i>UPI</span><span class="chip">NEFT / IMPS</span><span class="chip"><i style="background:#26a17b"></i>USDT</span><span class="chip">Intl. transfer</span><span class="chip"><i style="background:#c9f26b"></i>Invoice</span></div>
+      </article>
+      <article class="b g-pink s5">
+        <h3>Replacement Cover</h3>
+        <p>If an account is disabled, we issue a backup and your campaigns keep running.</p>
+        <div class="vis"><div class="panelcard" aria-hidden="true">
+          <div style="display:flex;justify-content:space-between"><b class="strong">Account status</b><span class="muted">Auto</span></div>
+          <div class="opt"><span>NB-2741</span><span style="color:#d0394c">Disabled</span></div>
+          <div class="opt on"><span>NB-2741-B · Backup</span><span>Live ›</span></div>
+        </div></div>
+      </article>
+      <article class="b g-lime s7">
+        <h3>Your BM, your data</h3>
+        <p>Your pixel, audiences, creatives and campaign history stay in your own Business Manager. You keep full control.</p>
+        <div class="vis" style="display:flex;gap:12px;flex-wrap:wrap" aria-hidden="true">
+          <div class="panelcard" style="flex:1;min-width:160px"><div class="k">Pixel</div><b class="strong">Connected ✓</b></div>
+          <div class="panelcard" style="flex:1;min-width:160px"><div class="k">Audiences</div><b class="strong">12 synced</b></div>
+          <div class="panelcard" style="flex:1;min-width:160px"><div class="k">Access</div><b class="strong">Admin · You</b></div>
+        </div>
+      </article>
+      <article class="b s6">
+        <h3>Same-day handover</h3>
+        <p>No warm-up period. Message us in the morning and you can run ads by the evening.</p>
+        <div class="vis"><div class="darkcard" aria-hidden="true"><span class="tagok">Account ready</span><div class="v" style="margin-top:10px">NB-2763</div><div style="font-size:13px;opacity:.7">Shared to your BM · 3h 40m</div></div></div>
+      </article>
+      <article class="b g-mint s6">
+        <h3>Room to scale</h3>
+        <p>Agency accounts start with spend headroom, so you aren't stuck watching daily limits.</p>
+        <div class="vis" aria-hidden="true"><div class="panelcard"><div style="display:flex;justify-content:space-between"><span class="k">Spend tier</span><b class="strong">High-limit</b></div><div class="prog" style="margin:12px 0 0"><i style="width:34%"></i></div><div class="muted" style="font-size:12px;margin-top:8px">Plenty of headroom left today</div></div></div>
+      </article>
+    </div>
+
+    <div class="bento" data-panel="managed" hidden>
+      <article class="b g-lime s7">
+        <h3>A dedicated media buyer</h3>
+        <p>A real person who owns your account: campaign structure, audiences, bids and daily optimisation.</p>
+        <div class="vis"><div class="panelcard" aria-hidden="true" style="max-width:380px">
+          <div class="k">Today</div>
+          <div class="opt"><span>Paused 3 low-ROAS ad sets</span><span class="up">Done</span></div>
+          <div class="opt"><span>Scaled winner +20% budget</span><span class="up">Done</span></div>
+          <div class="opt on"><span>Launching creative test #5</span><span>Live ›</span></div>
+        </div></div>
+      </article>
+      <article class="b g-blue s5">
+        <h3>Weekly WhatsApp reports</h3>
+        <p>Spend, results and next steps, delivered every week in plain language.</p>
+        <div class="vis" aria-hidden="true"><div class="bubble" style="max-width:280px">Week 32: ₹2.1L spent · 1,240 leads · CPL ₹169 (↓12%). Next: test 3 new hooks.</div></div>
+      </article>
+      <article class="b g-pink s5">
+        <h3>Creative & audience testing</h3>
+        <p>Structured tests that find winners fast, without wasting your budget.</p>
+        <div class="vis chips" aria-hidden="true"><span class="chip">Hook A · 2.4% CTR</span><span class="chip">Hook B · 1.1%</span><span class="chip">UGC · 3.0% ✓</span></div>
+      </article>
+      <article class="b s7">
+        <h3>Policy-first ad review</h3>
+        <p>Every ad's copy and creative is checked against Meta's Advertising Standards before launch, so fewer ads get rejected and accounts stay healthy.</p>
+        <div class="vis"><div class="darkcard" aria-hidden="true"><span class="tagok">Approved</span><div style="margin-top:10px;font-size:14px">12 ads reviewed · 0 policy flags</div></div></div>
+      </article>
+    </div>
   </div>
 </section>
 
 <!-- LANES -->
-<section id="lanes">
-  <div class="lanes-head">
-    <span class="xs">Pick your lane</span>
-    <h2 class="display" style="margin-top:14px">Your niche<br>picks the currency.</h2>
-  </div>
-  <div class="lanes">
-    <div class="lane inr">
-      <span class="glyph" aria-hidden="true">₹</span>
-      <div>
-        <span class="xs">Lane 01 — INR</span>
-        <h3 class="wide">For everyday businesses</h3>
-        <p>For businesses Meta rarely flags. Pay in rupees, with no forex markup and no international card.</p>
-        <div class="cats xs"><span>Local services</span><span>D2C &amp; e-com</span><span>Education</span><span>Real estate</span><span>Clinics</span><span>Restaurants</span></div>
-      </div>
-      <p class="rails xs">Pay via UPI · NEFT / IMPS · Invoice included</p>
+<section id="lanes" style="background:linear-gradient(180deg,#fff,#f7f9f5)">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Billing lanes</span><h2 style="margin-top:14px">Two lanes. One ad account desk.</h2><p class="muted" style="margin-top:12px">Meta reviews some businesses harder than others. Your category decides your lane.</p></div>
+    <div class="lanes">
+      <article class="lane">
+        <div class="vis" aria-hidden="true"><div class="panelcard" style="width:100%;max-width:300px"><div style="display:flex;justify-content:space-between"><b class="strong">Top-up</b><span class="tagok">UPI</span></div><div class="v" style="margin:10px 0 4px">₹50,000</div><div class="muted" style="font-size:12px">Invoice #INV-2041 · Credited to NB-2742</div></div></div>
+        <h3><span class="cur">₹</span>INR Lane — Everyday businesses</h3>
+        <p class="muted" style="margin-top:10px">For businesses Meta rarely flags. Pay in rupees, with no forex markup and no international card.</p>
+        <div class="tags"><span>Local services</span><span>D2C & e-com</span><span>Education</span><span>Real estate</span><span>Clinics</span></div>
+        <p class="rails">Pay via <b>UPI · NEFT / IMPS</b> · invoice on every payment</p>
+      </article>
+      <article class="lane usd">
+        <div class="vis" aria-hidden="true"><div class="panelcard" style="width:100%;max-width:300px"><div style="display:flex;justify-content:space-between"><b class="strong">Top-up</b><span class="tagok" style="background:#26a17b;color:#fff">USDT</span></div><div class="v" style="margin:10px 0 4px">$1,200.00</div><div class="muted" style="font-size:12px">TRC-20 · Credited to NB-2758</div></div></div>
+        <h3><span class="cur">$</span>USD Lane — High-scrutiny niches</h3>
+        <p class="muted" style="margin-top:10px">For categories that get stricter review and more frequent restrictions. These run on USD agency accounts with a longer trust history.</p>
+        <div class="tags"><span>Finance</span><span>Crypto education</span><span>Supplements</span><span>Info products</span><span>Dating apps</span></div>
+        <p class="rails">Pay via <b>USDT · International transfer</b></p>
+      </article>
     </div>
-    <div class="lane usd">
-      <span class="glyph" aria-hidden="true">$</span>
-      <div>
-        <span class="xs">Lane 02 — USD</span>
-        <h3 class="wide">For high-scrutiny niches</h3>
-        <p>For categories that get stricter review and more frequent restrictions. These run on USD agency accounts with a longer trust history.</p>
-        <div class="cats xs"><span>Finance</span><span>Crypto education</span><span>Supplements</span><span>Info products</span><span>Dating apps</span></div>
-      </div>
-      <p class="rails xs">Pay via USDT · International transfer</p>
+    <div class="notice"><b>Restricted isn't the same as prohibited.</b> Every ad still has to follow Meta's Advertising Standards. We don't take scams, illegal products or misleading claims.</div>
+  </div>
+</section>
+
+<!-- RECOVERY -->
+<section class="recover">
+  <div class="wrap">
+    <h2>Account down? You're back live in hours.</h2>
+    <p class="muted" style="margin-top:12px;max-width:560px;margin-inline:auto">No provider can promise an account will never be restricted. What we promise is that you won't be stuck when one is.</p>
+    <div class="timeline">
+      <div class="step"><div class="k">Step 1</div><b>Account flagged</b><p>Message us on WhatsApp. No forms and no tickets.</p></div>
+      <div class="step"><div class="k">Step 2</div><b>Backup issued</b><p>A replacement agency account is shared to your BM.</p></div>
+      <div class="step"><div class="k">Step 3</div><b>Campaigns live</b><p>Duplicate your campaigns and keep scaling.</p></div>
     </div>
   </div>
-  <div class="note"><b>Restricted ≠ prohibited.</b><span>Every ad still has to follow Meta's Advertising Standards. We don't take scams, illegal products or misleading claims.</span></div>
 </section>
 
-<!-- WHY: swipe row -->
-<section id="why">
-  <div class="row-head">
-    <div><span class="xs">Why Scalora</span><h2 class="display" style="margin-top:14px">Made for<br>zero downtime.</h2></div>
-    <div class="arrows"><button aria-label="Previous" data-dir="-1">←</button><button aria-label="Next" data-dir="1">→</button></div>
+<!-- MANAGED -->
+<section id="managed" class="managed">
+  <div class="wrap center">
+    <h2>Your ads, run by people<br>who do this all day.</h2>
   </div>
-  <div class="swipe" id="swipe">
-    <div class="card c1"><span class="n display">01</span><div><h3>Same-day handover</h3><p>No warm-up period. The account is in your Business Manager within hours.</p></div></div>
-    <div class="card c2"><span class="n display">02</span><div><h3>Room to scale</h3><p>Agency accounts start with spend headroom, so you aren't stuck watching daily limits.</p></div></div>
-    <div class="card c3"><span class="n display">03</span><div><h3>Replacement cover</h3><p>If an account is disabled, we move you to a backup and your campaigns keep running.</p></div></div>
-    <div class="card c4"><span class="n display">04</span><div><h3>0% cut on top-ups</h3><p>Every rupee or dollar you load goes to ads. Our fee is flat and agreed upfront.</p></div></div>
-    <div class="card c5"><span class="n display">05</span><div><h3>Your BM, your data</h3><p>Your pixel, audiences and creatives stay in your own Business Manager.</p></div></div>
-    <div class="card c6"><span class="n display">06</span><div><h3>Humans on WhatsApp</h3><p>Real people who reply fast. No ticket queues and no bots.</p></div></div>
-    <div style="width:var(--pad)" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- HOW -->
-<section id="how">
-  <div class="row-head"><div><span class="xs">How it works</span><h2 class="display" style="margin-top:14px">Message to live<br>in four steps.</h2></div></div>
-  <div class="steps">
-    <div><span class="n display">01</span><h3>Brief us</h3><p>Your niche, monthly budget, and whether you want self-serve or managed.</p></div>
-    <div><span class="n display">02</span><h3>Get your lane</h3><p>We assign you to the ₹ or $ lane based on your category.</p></div>
-    <div><span class="n display">03</span><h3>Receive access</h3><p>The account is shared to your BM. On managed plans, we onboard your brand too.</p></div>
-    <div><span class="n display">04</span><h3>Launch &amp; scale</h3><p>Top up as you grow. We're on WhatsApp whenever you need us.</p></div>
+  <div class="wrap">
+    <div class="mcard">
+      <div>
+        <h3>Account + Managed Ads</h3>
+        <p class="muted" style="margin-top:8px">You run the business. We provide the account and our media buyers handle everything inside Ads Manager.</p>
+        <ul><li>Strategy and campaign structure</li><li>Creative and audience testing</li><li>Daily optimisation and scaling</li><li>Weekly report on WhatsApp</li></ul>
+        <a class="link" href="#contact" data-wa="Hi Nexus Bee! I want my ads managed by your team.">Book a strategy call →</a>
+      </div>
+      <div class="report" aria-hidden="true">
+        <div class="hd"><b>Weekly report</b><span class="tagok">Week 32</span></div>
+        <div class="rw"><span class="muted">Spend</span><b>₹2,10,000</b></div>
+        <div class="rw"><span class="muted">Leads</span><b>1,240</b></div>
+        <div class="rw"><span class="muted">Cost per lead</span><b class="up">₹169 ↓12%</b></div>
+        <div class="rw"><span class="muted">Monthly goal</span><b>76%</b></div>
+        <div class="prog"><i></i></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- COMPARE -->
-<section>
-  <div class="row-head"><div><span class="xs">Side by side</span><h2 class="display" style="margin-top:14px">Why not your<br>own account?</h2></div></div>
-  <div class="cmp">
-    <table>
-      <thead><tr><th></th><th>Personal account</th><th>Typical reseller</th><th class="us">Scalora</th></tr></thead>
-      <tbody>
-        <tr><td>Spend headroom</td><td>Low, grows slowly</td><td>Varies</td><td class="us">High-limit agency tier</td></tr>
-        <tr><td>Time to go live</td><td>Days of warm-up</td><td>1–3 days</td><td class="us">Same day</td></tr>
-        <tr><td>If it gets disabled</td><td>Appeal and wait</td><td>Often your problem</td><td class="us">Replacement cover</td></tr>
-        <tr><td>Top-up fees</td><td>None</td><td>Hidden % cut</td><td class="us">Flat, agreed upfront</td></tr>
-        <tr><td>Currency</td><td>Card only</td><td>Usually USD only</td><td class="us">₹ or $</td></tr>
-        <tr><td>Ads run for you</td><td>No</td><td>No</td><td class="us">Optional</td></tr>
-        <tr><td>Support</td><td>Help centre</td><td>Tickets</td><td class="us">WhatsApp, real people</td></tr>
-      </tbody>
-    </table>
+<!-- INDUSTRIES -->
+<section id="industries" data-tabs>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Industry solutions</span>
+      <h2 style="margin-top:14px">Your industry's ad account problems, already solved.</h2>
+      <p class="muted" style="margin:12px 0 26px">A matching lane and setup for your category, not a one-size-fits-all account.</p>
+      <div class="pills green" role="tablist" aria-label="Industries">
+        <button role="tab" aria-selected="true" data-tab="i1">E-commerce & D2C</button>
+        <button role="tab" aria-selected="false" data-tab="i2">Coaching & Info</button>
+        <button role="tab" aria-selected="false" data-tab="i3">Real Estate</button>
+        <button role="tab" aria-selected="false" data-tab="i4">Local Business</button>
+        <button role="tab" aria-selected="false" data-tab="i5">Finance & Crypto Edu</button>
+      </div>
+    </div>
+    <div data-panel="i1">
+      <div class="ind-vis ind-1" aria-hidden="true"><span class="big">D2C</span><div class="ui"><div class="panelcard"><div class="k">ROAS · 7d</div><div class="v">3.8x <span class="up">▲</span></div></div><div class="darkcard" style="width:auto"><span class="tagok">Scaling</span><div style="margin-top:8px;font-size:13px">Budget raised ₹20k → ₹35k/day</div></div></div></div>
+      <div class="ind-txt"><h3>Scale winning products without hitting spend limits.</h3><div><p class="muted">Sale seasons need accounts that can take sudden budget jumps. Agency accounts give D2C brands the headroom to scale, plus backups for peak weeks.</p><div class="tags"><span>INR lane</span><span>Scale pack recommended</span></div></div></div>
+    </div>
+    <div data-panel="i2" hidden>
+      <div class="ind-vis ind-2" aria-hidden="true"><span class="big">INFO</span><div class="ui"><div class="panelcard"><div class="k">Webinar signups</div><div class="v">2,310</div></div><div class="panelcard"><div class="k">Ad review</div><b class="strong">Policy-checked ✓</b></div></div></div>
+      <div class="ind-txt"><h3>Run webinar and course funnels without constant disapprovals.</h3><div><p class="muted">Info products are reviewed strictly. Our USD lane plus policy-first copy review keeps funnels running. No income guarantees, no misleading claims.</p><div class="tags"><span>USD lane</span><span>Managed ads recommended</span></div></div></div>
+    </div>
+    <div data-panel="i3" hidden>
+      <div class="ind-vis ind-3" aria-hidden="true"><span class="big">LEADS</span><div class="ui"><div class="panelcard"><div class="k">Site-visit leads</div><div class="v">486</div></div><div class="panelcard"><div class="k">Cost per lead</div><b class="strong">₹212</b></div></div></div>
+      <div class="ind-txt"><h3>Steady lead flow for every project launch.</h3><div><p class="muted">Run lead forms and WhatsApp campaigns across multiple projects on accounts that don't stall at launch time.</p><div class="tags"><span>INR lane</span><span>Account access or managed</span></div></div></div>
+    </div>
+    <div data-panel="i4" hidden>
+      <div class="ind-vis ind-4" aria-hidden="true"><span class="big">LOCAL</span><div class="ui"><div class="panelcard"><div class="k">WhatsApp enquiries</div><div class="v">142 / week</div></div><div class="bubble">Hi, is the 6pm slot available today?</div></div></div>
+      <div class="ind-txt"><h3>Pay in rupees, get walk-ins, skip learning Ads Manager.</h3><div><p class="muted">Clinics, salons, gyms and restaurants: we provide the account and run the ads, and you get enquiries on WhatsApp.</p><div class="tags"><span>INR lane</span><span>Managed growth recommended</span></div></div></div>
+    </div>
+    <div data-panel="i5" hidden>
+      <div class="ind-vis ind-5" aria-hidden="true"><span class="big">FIN</span><div class="ui"><div class="panelcard"><div class="k">Account</div><b class="strong">USD · Trust history ✓</b></div><div class="panelcard"><div class="k">Compliance</div><b class="strong">Disclaimers added ✓</b></div></div></div>
+      <div class="ind-txt"><h3>Advertise in high-scrutiny categories the compliant way.</h3><div><p class="muted">Finance and crypto education ads face Meta's strictest review. We run them on USD accounts with policy-checked creatives and the disclosures they need.</p><div class="tags"><span>USD lane</span><span>Managed ads recommended</span></div></div></div>
+    </div>
   </div>
 </section>
 
-<div class="mq" aria-hidden="true">
-  <div class="track display"><span>Stop fighting your ad account</span><span>Start scaling</span><span>Stop fighting your ad account</span><span>Start scaling</span></div>
-</div>
+<!-- PRICING — prices to be added: replace "Price on request" inside .inr-v / .usd-v -->
+<section id="pricing" data-lane="inr" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="center">
+      <h2>Simple pricing. No cut on spend.</h2>
+      <p class="muted" style="margin:12px 0 24px">Pick your lane. Message us for current prices.</p>
+      <div class="pills" role="tablist" aria-label="Billing lane">
+        <button role="tab" aria-selected="true" data-pick="inr">₹ INR lane</button>
+        <button role="tab" aria-selected="false" data-pick="usd">$ USD lane</button>
+      </div>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Account Access</h3><p class="muted">1 agency ad account</p>
+        <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>one-time</small></div>
+        <ul><li>Agency Meta ad account</li><li>Shared into your BM</li><li>Top-ups in your lane's currency</li><li>Replacement cover</li><li>WhatsApp support</li></ul>
+        <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! What's the price for the Account Access plan?">Ask for price</a>
+      </article>
+      <article class="plan">
+        <h3>Scale Pack</h3><p class="muted">3 agency ad accounts</p>
+        <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>one-time</small></div>
+        <ul><li>Everything in Access</li><li>3 accounts for testing and backups</li><li>Priority replacements</li><li>Higher limits on request</li></ul>
+        <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! What's the price for the Scale Pack (3 accounts)?">Ask for price</a>
+      </article>
+      <article class="plan hl">
+        <h3>Managed Growth <span class="pill-tag">Popular</span></h3><p class="muted">Account + our media buyers</p>
+        <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>per month + ad spend</small></div>
+        <ul><li>Agency account included</li><li>Dedicated media buyer</li><li>Creative and audience testing</li><li>Weekly WhatsApp reports</li><li>Policy-first ad review</li></ul>
+        <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want the Managed Growth plan.">Book a call</a>
+      </article>
+    </div>
+    <p class="center muted" style="margin-top:26px">Need 10+ accounts or a white-label setup for your agency? <a class="link" href="#contact" data-wa="Hi Nexus Bee! I need 10+ accounts / agency setup.">Get a custom quote →</a></p>
+  </div>
+</section>
 
 <!-- FAQ -->
-<section class="faq" id="faq">
-  <h2 class="display">Good<br>questions.</h2>
-  <div>
-    <details><summary>What is an agency ad account?</summary><p>It's a Meta ad account opened under an advertising agency's business setup instead of a personal profile. It usually has more trust history and spend headroom. It's shared into your own Business Manager, so you run campaigns the usual way.</p></details>
-    <details><summary>Self-serve or managed: which one do I need?</summary><p>If you or your team already run Meta ads, take self-serve: we give you the account and you run everything. If you'd rather focus on the business, take managed: we provide the account and our media buyers run the ads, with a weekly report.</p></details>
-    <details><summary>Do I need the ₹ or the $ lane?</summary><p>Everyday, low-risk businesses (local services, D2C, education, real estate) go in the ₹ lane. Categories that face stricter review (finance, crypto education, supplements, info products, dating apps) go in the $ lane. Not sure? Send us your website.</p></details>
-    <details><summary>Can an agency account still get disabled?</summary><p>Yes. No provider can promise an account will never be restricted, because Meta reviews every account and ad. Following ad policy keeps the risk low. If an account does go down, replacement cover gets you running again on a backup.</p></details>
-    <details><summary>Which businesses don't you accept?</summary><p>Anything Meta prohibits outright, including scams, illegal products, weapons, adult content, and misleading health or income claims. We support compliant businesses in high-scrutiny niches, not policy violations.</p></details>
-    <details><summary>How do top-ups work?</summary><p>You add ad budget in your lane's currency: UPI or bank transfer for ₹, USDT or international transfer for $. Our fee is flat and agreed upfront, and everything you top up goes to ad spend.</p></details>
-    <details><summary>Are you affiliated with Meta?</summary><p>No. Scalora is an independent service and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc.</p></details>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" id="contact">
-  <h2 class="display">Your next<br>campaign<br>starts here.</h2>
-  <div>
-    <p style="margin-bottom:22px;max-width:360px">Send us your niche and budget. We'll suggest the right lane and plan within minutes.</p>
-    <div class="btns">
-      <a class="shop xs" href="#contact" data-wa="Hi! I want a Meta agency ad account.">Chat on WhatsApp →</a>
-      <a class="ghost xs" href="#shop">See all accounts</a>
+<section id="faq">
+  <div class="wrap">
+    <h2 class="center">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is an agency ad account?</summary><p>It's a Meta ad account opened under an advertising agency's business setup instead of a personal profile. It usually has more trust history and spend headroom. It's shared into your own Business Manager, so you run campaigns the usual way.</p></details>
+      <details><summary>Account Access vs Managed Ads: which do I need?</summary><p>If you or your team already run Meta ads, take Account Access: we give you the account and you run everything. If you'd rather focus on the business, take Managed Ads: we provide the account and our media buyers run the ads, with a weekly report.</p></details>
+      <details><summary>Do I need the INR or the USD lane?</summary><p>Everyday, low-risk businesses (local services, D2C, education, real estate) go in the INR lane. Categories that face stricter review (finance, crypto education, supplements, info products, dating apps) go in the USD lane. Not sure? Send us your website on WhatsApp.</p></details>
+      <details><summary>How fast will I get my account?</summary><p>Most accounts are shared to your Business Manager the same day, usually within a few hours of payment.</p></details>
+      <details><summary>Can an agency account still get disabled?</summary><p>Yes. No provider can promise an account will never be restricted, because Meta reviews every account and ad. Following ad policy keeps the risk low. If an account does go down, replacement cover gets you running again on a backup.</p></details>
+      <details><summary>Which businesses don't you accept?</summary><p>Anything Meta prohibits outright, including scams, illegal products, weapons, adult content, and misleading health or income claims. We support compliant businesses in high-scrutiny niches, not policy violations.</p></details>
+      <details><summary>How do top-ups work?</summary><p>You add ad budget in your lane's currency: UPI or bank transfer for INR, USDT or international transfer for USD. Our fee is flat and agreed upfront, and everything you top up goes to ad spend.</p></details>
+      <details><summary>Are you affiliated with Meta?</summary><p>No. Nexus Bee is an independent service and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="foot-links xs">
-    <div><span class="h">Accounts</span><a class="u" href="#shop">Account access</a><a class="u" href="#shop">Scale pack</a><a class="u" href="#shop">Agency bulk</a></div>
-    <div><span class="h">Services</span><a class="u" href="#shop">Managed growth</a><a class="u" href="#lanes">₹ / $ lanes</a><a class="u" href="#how">How it works</a></div>
-    <div><span class="h">Help</span><a class="u" href="#faq">FAQ</a><a class="u" href="#contact" data-wa="Hi!">WhatsApp</a></div>
-    <div><span class="h">Follow</span><a class="u" href="#">Instagram</a><a class="u" href="#">YouTube</a></div>
+<!-- DARK FOOTER + CTA -->
+<footer class="dark" id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Get started today</h2>
+        <ul><li>Account live the same day</li><li>Pay in ₹ or $, with no cut on top-ups</li><li>A real person on WhatsApp, always</li></ul>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">WhatsApp us <span class="arr">↗</span></a>
+        <a class="btn btn-line" href="tel:+919356372353">Call +91 93563 72353</a>
+        <p class="phones">Also on <a href="tel:+917210106050">+91 72101 06050</a></p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h4>Ad Accounts</h4><a href="#products">Agency ad account</a><a href="#pricing">Scale pack</a><a href="#pricing">Agency bulk</a><a href="#products">Replacement cover</a></div>
+      <div><h4>Managed Ads</h4><a href="#managed">Managed growth</a><a href="#managed">Creative testing</a><a href="#managed">Weekly reports</a></div>
+      <div><h4>Lanes</h4><a href="#lanes">INR lane</a><a href="#lanes">USD lane</a><a href="#lanes">Payment methods</a></div>
+      <div><h4>Industries</h4><a href="#industries">E-commerce & D2C</a><a href="#industries">Coaching & info</a><a href="#industries">Real estate</a><a href="#industries">Local business</a></div>
+      <div><h4>Contact</h4><a href="#contact" data-wa="Hi Nexus Bee!">WhatsApp: +91 93563 72353</a><a href="tel:+919356372353">+91 93563 72353</a><a href="tel:+917210106050">+91 72101 06050</a><a href="#faq">FAQ</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Nexus Bee. Not affiliated with, endorsed or sponsored by Meta Platforms, Inc. Facebook and Instagram are trademarks of Meta Platforms, Inc.</span>
+      <span>Terms · Privacy · Refund policy</span>
+    </div>
   </div>
-  <p class="legal">© 2026 Scalora. Not affiliated with, endorsed or sponsored by Meta Platforms, Inc. Facebook and Instagram are trademarks of Meta Platforms, Inc. Account availability and eligibility are subject to Meta's policies.</p>
-  <div class="wordmark" aria-hidden="true">Scalora</div>
 </footer>
 
-<a class="wa xs" href="#contact" data-wa="Hi! I want a Meta agency ad account." aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Chat</span></a>
+<a class="wa" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account." aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
 <script>
-// Your WhatsApp number (country code + number, digits only) — change once here.
-const WA_NUMBER = '910000000000';
+// WhatsApp number (country code + number, digits only)
+const WA_NUMBER = '919356372353';
 document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.wa)}`;
   a.target = '_blank'; a.rel = 'noopener';
 });
 
-// Per-product ₹/$ "variant" swatches
-document.querySelectorAll('.prod').forEach(p => p.querySelectorAll('.swatch button').forEach(b => b.addEventListener('click', () => {
-  p.querySelector('[data-price]').textContent = p.dataset[b.dataset.lane];
-  p.querySelectorAll('.swatch button').forEach(x => x.setAttribute('aria-pressed', x === b));
+// Tab groups: buttons [data-tab] show the matching [data-panel] inside the same [data-tabs]
+document.querySelectorAll('[data-tabs]').forEach(g => g.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  g.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  g.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
 })));
 
-// Swipe row arrows
-const swipe = document.getElementById('swipe');
-document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () =>
-  swipe.scrollBy({ left: +b.dataset.dir * swipe.querySelector('.card').offsetWidth, behavior: 'smooth' })));
-
-// Header gets a rule once you scroll
-const hdr = document.getElementById('top');
-addEventListener('scroll', () => {
-  hdr.classList.toggle('scrolled', scrollY > 40);
-  document.body.classList.toggle('past-hero', scrollY > innerHeight * .7); // floating chat would cover the hero buttons
-}, { passive: true });
+// Pricing lane toggle
+const pricing = document.getElementById('pricing');
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+  pricing.dataset.lane = b.dataset.pick;
+  document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-selected', x === b));
+}));
 </script>
 </body>
 </html>
