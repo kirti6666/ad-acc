@@ -229,17 +229,24 @@ section{padding:72px 0}
 .ind-txt .tags{margin:14px 0 0}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.plan{border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;background:#fff}
-.plan.pop{background:linear-gradient(160deg,#f1fbe1,#fff 60%);border-color:#cfe8a8}
-.plan .price{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);margin:16px 0 2px}
-.plan .price small{display:block;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:4px}
-.plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;font-size:15px}
-.plan li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
-.plan .btn{margin-top:auto;justify-content:center}
-.plan .btn-dark{padding:0 22px}
-.pill-tag{display:inline-block;background:var(--lime);color:var(--ink);font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:middle}
-#pricing[data-lane="inr"] .usd-v,#pricing[data-lane="usd"] .inr-v{display:none}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;margin-top:30px;align-items:start}
+.pk-info{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:10px;justify-items:start}
+.pk-info h3{font-size:1.3rem}
+.pk-pts{list-style:none;display:grid;gap:8px;font-size:14.5px;color:var(--ink)}
+.pk-pts li::before{content:"✓";color:var(--green);font-weight:700;margin-right:9px}
+.pk-info .tags{margin:4px 0 0}
+.pk-info .tags span{border:0;background:var(--soft);border-radius:8px;padding:4px 10px;font-size:12.5px}
+.pk-grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:12px}
+.pkg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 14px;display:grid;gap:2px;text-align:center;transition:border-color .2s,transform .2s}
+.pkg:hover{border-color:var(--green);transform:translateY(-2px)}
+.pkg b{font-size:34px;font-weight:600;line-height:1.1;color:var(--ink);letter-spacing:-.03em}
+.pkg .unit{font-size:13px;color:var(--muted)}
+.pkg .pp{display:grid;gap:2px;margin:12px 0;padding:10px 0;border-block:1px dashed var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+.pkg-btn{display:block;padding:9px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.pkg-btn:hover{background:var(--green)}
+.pk-managed{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px;background:linear-gradient(120deg,#f1fbe1,#fff);border:1px solid #d9eebb}
+.pk-managed b{display:block;color:var(--ink);font-weight:600}
+.pk-managed span{font-size:14px;color:var(--muted)}
 
 /* faq */
 .faq{max-width:860px;margin:28px auto 0}
@@ -275,7 +282,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 @media (max-width:1060px){
   .nav ul{display:none}
   .bento .s7,.bento .s5,.bento .s6{grid-column:span 12}
-  .lanes,.mcard,.ind-txt,.plans,.cta{grid-template-columns:1fr}
+  .lanes,.mcard,.ind-txt,.cta{grid-template-columns:1fr}
   .cols{grid-template-columns:repeat(2,1fr)}
   .f-a,.f-c,.mini{display:none}
 }
@@ -328,8 +335,13 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .mcard{margin-top:28px}
   .ind-vis{margin-top:24px}
   .ind-txt{gap:12px;margin-top:20px}
-  .plans{margin-top:28px}
-  .plan{padding:24px}
+  .pk{grid-template-columns:1fr;gap:14px;margin-top:22px}
+  .pk-info{padding:18px}
+  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pkg b{font-size:28px}
+  .pkg:last-child:nth-child(odd){grid-column:1/-1}
+  .pk-managed{flex-direction:column;align-items:stretch;text-align:center}
+  .pk-managed .btn{justify-content:center}
   .faq{margin-top:24px}
   .faq summary{font-size:16px;padding:18px 0}
   .faq details p{padding-right:0;font-size:15px}
@@ -595,7 +607,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     </div>
     <div data-panel="i1">
       <div class="ind-vis ind-1" aria-hidden="true"><span class="big">D2C</span><div class="ui"><div class="panelcard"><div class="k">ROAS · 7d</div><div class="v">3.8x <span class="up">▲</span></div></div><div class="darkcard" style="width:auto"><span class="tagok">Scaling</span><div style="margin-top:8px;font-size:13px">Budget raised ₹20k → ₹35k/day</div></div></div></div>
-      <div class="ind-txt"><h3>Scale winning products without hitting spend limits.</h3><div><p class="muted">Sale seasons need accounts that can take sudden budget jumps. Agency accounts give D2C brands the headroom to scale, plus backups for peak weeks.</p><div class="tags"><span>INR lane</span><span>Scale pack recommended</span></div></div></div>
+      <div class="ind-txt"><h3>Scale winning products without hitting spend limits.</h3><div><p class="muted">Sale seasons need accounts that can take sudden budget jumps. Agency accounts give D2C brands the headroom to scale, plus backups for peak weeks.</p><div class="tags"><span>INR lane</span><span>Verified accounts recommended</span></div></div></div>
     </div>
     <div data-panel="i2" hidden>
       <div class="ind-vis ind-2" aria-hidden="true"><span class="big">INFO</span><div class="ui"><div class="panelcard"><div class="k">Webinar signups</div><div class="v">2,310</div></div><div class="panelcard"><div class="k">Ad review</div><b class="strong">Policy-checked ✓</b></div></div></div>
@@ -616,38 +628,50 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   </div>
 </section>
 
-<!-- PRICING — prices to be added: replace "Price on request" inside .inr-v / .usd-v -->
-<section id="pricing" data-lane="inr" style="background:var(--soft)">
+<!-- ACCOUNT PACKAGES — prices not decided yet: fill in the ₹ and $ values inside each .pp -->
+<section id="pricing" style="background:var(--soft)" data-tabs>
   <div class="wrap">
     <div class="center">
-      <h2>Simple pricing. No cut on spend.</h2>
-      <p class="muted" style="margin:12px 0 24px">Pick your lane. Message us for current prices.</p>
-      <div class="pills" role="tablist" aria-label="Billing lane">
-        <button role="tab" aria-selected="true" data-pick="inr">₹ INR lane</button>
-        <button role="tab" aria-selected="false" data-pick="usd">$ USD lane</button>
+      <span class="eyebrow">Account packages</span>
+      <h2 style="margin-top:14px">Pick the account type that fits you.</h2>
+      <p class="muted" style="margin:10px 0 22px">Order a single account or a bundle. Message us for current prices.</p>
+      <div class="pills" role="tablist" aria-label="Account type"><button role="tab" aria-selected="true" data-tab="unv">Unverified</button><button role="tab" aria-selected="false" data-tab="ver">Verified</button><button role="tab" aria-selected="false" data-tab="rep">Replacement Verified</button></div>
+    </div>
+    <div class="pk" data-panel="unv">
+      <div class="pk-info">
+        <span class="risk low">Starter</span>
+        <h3>Unverified agency ad accounts</h3>
+        <p class="muted">Ready-to-use agency accounts without business verification. A low-cost way to test new offers and creatives.</p>
+        <ul class="pk-pts"><li>Fast handover to your BM</li><li>Good for testing new offers</li><li>Top up in ₹ or $</li></ul>
+        <div class="tags"><span>Beginners</span><span>Dropshippers</span><span>Offer testing</span></div>
       </div>
+      <div class="pk-grid" style="--n:4"><div class="pkg"><b>1</b><span class="unit">account</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 1 Unverified agency ad account.">Order</a></div><div class="pkg"><b>3</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 3 Unverified agency ad accounts.">Order</a></div><div class="pkg"><b>5</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 5 Unverified agency ad accounts.">Order</a></div><div class="pkg"><b>10</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 10 Unverified agency ad accounts.">Order</a></div></div>
     </div>
-    <div class="plans">
-      <article class="plan">
-        <h3>Account Access</h3><p class="muted">1 agency ad account</p>
-        <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>one-time</small></div>
-        <ul><li>Agency Meta ad account</li><li>Shared into your BM</li><li>Top-ups in your lane's currency</li><li>Replacement cover</li><li>WhatsApp support</li></ul>
-        <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! What's the price for the Account Access plan?">Ask for price</a>
-      </article>
-      <article class="plan">
-        <h3>Scale Pack</h3><p class="muted">3 agency ad accounts</p>
-        <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>one-time</small></div>
-        <ul><li>Everything in Access</li><li>3 accounts for testing and backups</li><li>Priority replacements</li><li>Higher limits on request</li></ul>
-        <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! What's the price for the Scale Pack (3 accounts)?">Ask for price</a>
-      </article>
-      <article class="plan pop">
-        <h3>Managed Growth <span class="pill-tag">Popular</span></h3><p class="muted">Account + our media buyers</p>
-        <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>per month + ad spend</small></div>
-        <ul><li>Agency account included</li><li>Dedicated media buyer</li><li>Creative and audience testing</li><li>Weekly WhatsApp reports</li><li>Policy-first ad review</li></ul>
-        <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want the Managed Growth plan.">Book a call</a>
-      </article>
+    <div class="pk" data-panel="ver" hidden>
+      <div class="pk-info">
+        <span class="risk low">Best for scaling</span>
+        <h3>Verified agency ad accounts</h3>
+        <p class="muted">Business-verified agency accounts with higher trust, built for brands that run ads every day and scale budgets.</p>
+        <ul class="pk-pts"><li>Higher trust and spend limits</li><li>Stable for daily campaigns</li><li>Priority support</li></ul>
+        <div class="tags"><span>E-commerce brands</span><span>Agencies</span><span>Daily advertisers</span></div>
+      </div>
+      <div class="pk-grid" style="--n:5"><div class="pkg"><b>1</b><span class="unit">account</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 1 Verified agency ad account.">Order</a></div><div class="pkg"><b>3</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 3 Verified agency ad accounts.">Order</a></div><div class="pkg"><b>5</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 5 Verified agency ad accounts.">Order</a></div><div class="pkg"><b>10</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 10 Verified agency ad accounts.">Order</a></div><div class="pkg"><b>25</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 25 Verified agency ad accounts.">Order</a></div></div>
     </div>
-    <p class="center muted" style="margin-top:26px">Need 10+ accounts or a white-label setup for your agency? <a class="link" href="#contact" data-wa="Hi Nexus Bee! I need 10+ accounts / agency setup.">Get a custom quote →</a></p>
+    <div class="pk" data-panel="rep" hidden>
+      <div class="pk-info">
+        <span class="risk high">Backup</span>
+        <h3>Replacement verified accounts</h3>
+        <p class="muted">Verified backup accounts kept ready, so your campaigns keep running if an account gets disabled.</p>
+        <ul class="pk-pts"><li>Verified backup accounts</li><li>Switch over in hours</li><li>No campaign downtime</li></ul>
+        <div class="tags"><span>Scaling advertisers</span><span>Agencies</span><span>Peak seasons</span></div>
+      </div>
+      <div class="pk-grid" style="--n:4"><div class="pkg"><b>3</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 3 Replacement Verified agency ad accounts.">Order</a></div><div class="pkg"><b>5</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 5 Replacement Verified agency ad accounts.">Order</a></div><div class="pkg"><b>10</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 10 Replacement Verified agency ad accounts.">Order</a></div><div class="pkg"><b>20</b><span class="unit">accounts</span><div class="pp"><span>₹ —</span><span>$ —</span></div><a class="pkg-btn" href="#contact" data-wa="Hi Nexus Bee! I want 20 Replacement Verified agency ad accounts.">Order</a></div></div>
+    </div>
+    <div class="pk-managed">
+      <div><b>Want us to run the ads too?</b><span>Managed Growth: an agency account plus a dedicated media buyer, on one monthly plan.</span></div>
+      <a class="btn btn-dark btn-sm" href="#contact" data-wa="Hi Nexus Bee! I want the Managed Growth plan.">Book a call</a>
+    </div>
+    <p class="center muted" style="margin-top:20px">Need 25+ accounts or a white-label setup? <a class="link" href="#contact" data-wa="Hi Nexus Bee! I need 25+ accounts / agency setup.">Get a custom quote →</a></p>
   </div>
 </section>
 
@@ -657,6 +681,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     <h2 class="center">Frequently asked questions</h2>
     <div class="faq">
       <details><summary>What is an agency ad account?</summary><p>It's a Meta ad account opened under an advertising agency's business setup instead of a personal profile. It usually has more trust history and spend headroom. It's shared into your own Business Manager, so you run campaigns the usual way.</p></details>
+      <details><summary>Unverified, verified or replacement verified: what's the difference?</summary><p>Unverified accounts are ready-to-use agency accounts without business verification, good for testing offers. Verified accounts have business verification and higher trust, built for daily scaling. Replacement verified accounts are verified backups, so your campaigns keep running if an account is disabled.</p></details>
       <details><summary>Account Access vs Managed Ads: which do I need?</summary><p>If you or your team already run Meta ads, take Account Access: we give you the account and you run everything. If you'd rather focus on the business, take Managed Ads: we provide the account and our media buyers run the ads, with a weekly report.</p></details>
       <details><summary>Do I need the INR or the USD lane?</summary><p>Everyday, low-risk businesses (local services, D2C, education, real estate) go in the INR lane. Categories that face stricter review (finance, crypto education, supplements, info products, dating apps) go in the USD lane. Not sure? Send us your website on WhatsApp.</p></details>
       <details><summary>How fast will I get my account?</summary><p>Most accounts are shared to your Business Manager the same day, usually within a few hours of payment.</p></details>
@@ -684,7 +709,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
       </div>
     </div>
     <div class="cols">
-      <div><h4>Ad Accounts</h4><a href="#products">Agency ad account</a><a href="#pricing">Scale pack</a><a href="#pricing">Agency bulk</a><a href="#products">Replacement cover</a></div>
+      <div><h4>Ad Accounts</h4><a href="#products">Agency ad account</a><a href="#pricing">Unverified accounts</a><a href="#pricing">Verified accounts</a><a href="#pricing">Replacement verified</a><a href="#products">Replacement cover</a></div>
       <div><h4>Managed Ads</h4><a href="#managed">Managed growth</a><a href="#managed">Creative testing</a><a href="#managed">Weekly reports</a></div>
       <div><h4>Lanes</h4><a href="#lanes">INR lane</a><a href="#lanes">USD lane</a><a href="#lanes">Payment methods</a></div>
       <div><h4>Industries</h4><a href="#industries">E-commerce & D2C</a><a href="#industries">Coaching & info</a><a href="#industries">Real estate</a><a href="#industries">Local business</a></div>
@@ -724,12 +749,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   setTimeout(() => { feed.textContent = feedMsgs[fi = (fi + 1) % feedMsgs.length]; feed.style.opacity = 1; }, 300);
 }, 2800);
 
-// Pricing lane toggle
-const pricing = document.getElementById('pricing');
-document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
-  pricing.dataset.lane = b.dataset.pick;
-  document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-selected', x === b));
-}));
 </script>
 </body>
 </html>
