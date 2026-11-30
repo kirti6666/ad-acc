@@ -231,7 +231,7 @@ section{padding:72px 0}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .plan{border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;background:#fff}
-.plan.hl{background:linear-gradient(160deg,#f1fbe1,#fff 60%);border-color:#cfe8a8}
+.plan.pop{background:linear-gradient(160deg,#f1fbe1,#fff 60%);border-color:#cfe8a8}
 .plan .price{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);margin:16px 0 2px}
 .plan .price small{display:block;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:4px}
 .plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;font-size:15px}
@@ -309,9 +309,10 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .marq .t{font-size:18px;gap:40px}
   .statement{padding:52px 0}
   .statement h2{font-size:2rem}
-  .pills{display:inline-flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;scrollbar-width:none}
-  .pills::-webkit-scrollbar{display:none}
-  .pills button{flex:none;font-size:14px;padding:9px 15px}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;border:0;background:none}
+  .pills button{border:1px solid var(--line);background:#fff;font-size:13.5px;padding:8px 14px}
+  #products .pills{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 auto}
+  #products .pills button{padding:9px 8px;font-size:13px;line-height:1.3}
   .road{grid-auto-flow:row;gap:18px;max-width:420px;margin-top:24px}
   .road li{text-align:left;padding:0 0 0 52px;min-height:36px}
   .road li::before{left:0;transform:none}
@@ -639,7 +640,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
         <ul><li>Everything in Access</li><li>3 accounts for testing and backups</li><li>Priority replacements</li><li>Higher limits on request</li></ul>
         <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! What's the price for the Scale Pack (3 accounts)?">Ask for price</a>
       </article>
-      <article class="plan hl">
+      <article class="plan pop">
         <h3>Managed Growth <span class="pill-tag">Popular</span></h3><p class="muted">Account + our media buyers</p>
         <div class="price"><span class="inr-v">Price on request</span><span class="usd-v">Price on request</span><small>per month + ad spend</small></div>
         <ul><li>Agency account included</li><li>Dedicated media buyer</li><li>Creative and audience testing</li><li>Weekly WhatsApp reports</li><li>Policy-first ad review</li></ul>
@@ -687,7 +688,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
       <div><h4>Managed Ads</h4><a href="#managed">Managed growth</a><a href="#managed">Creative testing</a><a href="#managed">Weekly reports</a></div>
       <div><h4>Lanes</h4><a href="#lanes">INR lane</a><a href="#lanes">USD lane</a><a href="#lanes">Payment methods</a></div>
       <div><h4>Industries</h4><a href="#industries">E-commerce & D2C</a><a href="#industries">Coaching & info</a><a href="#industries">Real estate</a><a href="#industries">Local business</a></div>
-      <div><h4>Contact</h4><a href="#contact" data-wa="Hi Nexus Bee!">WhatsApp: +91 93563 72353</a><a href="tel:+919356372353">+91 93563 72353</a><a href="tel:+917210106050">+91 72101 06050</a><a href="#faq">FAQ</a></div>
+      <div><h4>Contact</h4><a href="#contact" data-wa="Hi Nexus Bee!">Chat on WhatsApp</a><a href="tel:+919356372353">+91 93563 72353</a><a href="tel:+917210106050">+91 72101 06050</a><a href="#faq">FAQ</a></div>
     </div>
     <div class="legal">
       <span>© 2026 Nexus Bee. Not affiliated with, endorsed or sponsored by Meta Platforms, Inc. Facebook and Instagram are trademarks of Meta Platforms, Inc.</span>
