@@ -125,10 +125,13 @@ section{padding:72px 0}
 .pills button[aria-selected="true"]{background:var(--ink);color:#fff}
 .pills.green button[aria-selected="true"]{background:var(--lime);color:var(--ink)}
 [data-panel][hidden]{display:none!important}
-.flow{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:980px;margin:22px auto 0}
-.flow li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14.5px;font-weight:500;color:var(--ink);box-shadow:0 6px 16px -10px rgba(0,0,0,.2)}
-.flow li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--green-d);font-size:12px}
-.flow li:last-child{background:var(--green-d);color:#fff;border-color:var(--green-d)}
+.road{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;max-width:1120px;margin:36px auto 0;counter-reset:step}
+.road li{position:relative;text-align:center;padding-top:52px}
+.road li::before{counter-increment:step;content:counter(step);position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--green);color:var(--green-d);font-size:14px;font-weight:700}
+.road li:last-child::before{background:var(--green);color:#fff}
+.road li:not(:last-child)::after{content:"";position:absolute;top:17px;left:50%;right:calc(-50% - 16px);height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 14px);opacity:.45}
+.road h4{font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.road p{font-size:13.5px;line-height:1.5;color:var(--muted);max-width:200px;margin:0 auto}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:30px}
@@ -286,8 +289,12 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .pills{display:inline-flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;scrollbar-width:none}
   .pills::-webkit-scrollbar{display:none}
   .pills button{flex:none;font-size:14px;padding:9px 15px}
-  .flow{display:grid;justify-content:center;gap:8px;margin-top:18px}
-  .flow li{font-size:13.5px}
+  .road{grid-auto-flow:row;gap:18px;max-width:420px;margin-top:24px}
+  .road li{text-align:left;padding:0 0 0 52px;min-height:36px}
+  .road li::before{left:0;transform:none}
+  .road li:not(:last-child)::after{top:36px;bottom:-18px;left:17px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--green) 0 6px,transparent 6px 11px)}
+  .road h4{font-size:15px;padding-top:6px}
+  .road p{margin:0;max-width:none}
   .bento{margin-top:28px;gap:12px}
   .b{min-height:0}
   .b h3,.lane h3{font-size:1.2rem}
@@ -401,11 +408,11 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     </div>
     <div data-panel="self">
       <h2 style="margin-top:28px">A reliable ad account. <br>Fully in your control.</h2>
-      <ol class="flow"><li><b>1</b>Get a reliable agency account</li><li><b>2</b>Access shared to your BM</li><li><b>3</b>Full access control</li><li><b>4</b>Our team on WhatsApp</li></ol>
+      <ol class="road"><li><h4>Share your details</h4><p>Tell us your business and monthly budget on WhatsApp.</p></li><li><h4>Get your account</h4><p>We assign a reliable agency ad account that suits your category.</p></li><li><h4>Access in your BM</h4><p>The account is shared to your Business Manager, usually the same day.</p></li><li><h4>Full control</h4><p>Run your campaigns, budgets and creatives your way.</p></li><li><h4>Ongoing support</h4><p>Our team helps with top-ups and replacements on WhatsApp.</p></li></ol>
     </div>
     <div data-panel="managed" hidden>
       <h2 style="margin-top:28px">We run your ads. <br>You scale your business.</h2>
-      <ol class="flow"><li><b>1</b>Get access</li><li><b>2</b>Meet your marketing team</li><li><b>3</b>Account set up for you</li><li><b>4</b>Full management &amp; support</li><li><b>5</b>Optimised for results</li><li><b>6</b>Pay monthly</li><li><b>7</b>Scale your business</li></ol>
+      <ol class="road"><li><h4>Book a call</h4><p>Tell us about your business, goals and budget.</p></li><li><h4>Meet your team</h4><p>A dedicated media buyer is assigned to your brand.</p></li><li><h4>Account setup</h4><p>We set up your agency account, pixel and campaigns.</p></li><li><h4>Launch</h4><p>Ads go live with tested creatives and audiences.</p></li><li><h4>Daily optimisation</h4><p>We monitor, test and improve your ads every day.</p></li><li><h4>Monthly plan</h4><p>One monthly fee plus ad spend, with weekly reports.</p></li><li><h4>Scale up</h4><p>Increase budget on what works and grow faster.</p></li></ol>
     </div>
   </div>
   <div class="wrap">
