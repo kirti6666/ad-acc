@@ -52,9 +52,10 @@ section{padding:72px 0}
 .logo-t small{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.01em}
 .logo svg{width:34px;height:34px;flex:none}
 [data-theme="dark"] .logo svg rect{stroke:#2a332c;stroke-width:3}
-.nav ul{display:flex;gap:22px;list-style:none;font-size:14.5px;color:var(--text)}
+.nav ul{display:flex;gap:22px;margin-left:auto;list-style:none;font-size:14.5px;color:var(--text)}
 .nav ul a:hover{color:var(--ink)}
 .nav .act{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav ul + .act{margin-left:0}
 .nav .btn-sm{height:38px;padding:0 15px;font-size:14px;border-radius:11px}
 
 /* hero */
@@ -336,6 +337,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 .pi.x1{right:4%;top:33%}.pi.x2{left:4%;top:41%}.pi.x3{right:5%;top:63%}.pi.x4{left:4%;top:90%}}
 @media (max-width:1060px){
   .nav ul{display:none}
+  .nav ul + .act{margin-left:auto}
   .bento .s7,.bento .s5,.bento .s6{grid-column:span 12}
   .lanes,.ind-txt,.cta{grid-template-columns:1fr}
   .hw-grid{grid-template-columns:1fr;gap:32px}
