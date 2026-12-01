@@ -57,10 +57,8 @@ section{padding:72px 0}
 /* floating platform icons (desktop) / inline row (tablet & phone) */
 .plat{position:absolute;inset:0;pointer-events:none}
 .feats{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px;margin:28px auto 0}
-.feats li{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;box-shadow:0 8px 18px -12px rgba(0,0,0,.4)}
-.feats li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);font-size:12px}
-.f-amber{background:#f2a516;color:#2a1a00!important}.f-amber::before{background:rgba(0,0,0,.12)!important}
-.f-blue{background:#3b7ddd}.f-red{background:#e0443a}.f-green{background:#2f9e52}
+.feats li{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 9px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:0 6px 16px -12px rgba(0,0,0,.25)}
+.feats li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--lime);color:#0d5c35;font-size:11px;font-weight:700}
 .pi{position:absolute;width:64px;height:64px;border-radius:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.04);animation:bob 6s ease-in-out infinite}
 .pi svg{display:block;width:100%;height:100%}
 .pi.ig{left:calc(50% - 560px);top:70px}
@@ -295,7 +293,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 
 @media (max-width:1240px){.mini{display:none}}
 @media (max-width:1199px){.pi,.pi.gads,.pi.meta{width:44px;height:44px;border-radius:12px}.pi.ig{left:3%;top:34px}.pi.fb{right:3%;top:52px}.pi.gads{left:3%;top:160px}.pi.meta{right:3%;top:184px}}
-@media (max-width:640px){.pi,.pi.gads,.pi.meta{width:36px;height:36px;border-radius:10px;box-shadow:0 8px 16px -8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.05)}.pi.ig{left:7%;top:18px}.pi.gads{left:30%;top:36px}.pi.meta{left:auto;right:30%;top:28px}.pi.fb{right:7%;top:14px}}
+@media (max-width:640px){.pi,.pi.gads,.pi.meta{width:36px;height:36px;border-radius:10px;box-shadow:0 8px 16px -8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.05)}.pi.ig{left:7%;top:12px}.pi.gads{left:30%;top:28px}.pi.meta{left:auto;right:30%;top:22px}.pi.fb{right:7%;top:20px}}
 @media (max-width:1060px){
   .nav ul{display:none}
   .bento .s7,.bento .s5,.bento .s6{grid-column:span 12}
@@ -312,7 +310,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .nav .wrap{height:62px}
   .nav .act .btn-line{display:none}
   .logo{font-size:20px}
-  .hero{padding-top:86px}
+  .hero{padding-top:72px}
   .hero h1{font-size:min(2.3rem,calc((100vw - 32px) / 14.7));line-height:1.2}
   .alert-pill{font-size:13px;margin-bottom:16px}
   .feats{gap:8px;margin-top:16px}
@@ -439,10 +437,10 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     <span class="alert-pill"><i></i>Ad account restricted again?</span>
     <h1><span>Get Agency Ad Accounts</span> <span>for Meta Ads &amp; Google Ads,</span> <span><em class="relief">or Full Monthly Management.</em></span></h1>
     <ul class="feats">
-      <li class="f-amber">Dedicated Account Manager</li>
-      <li class="f-blue">Flat Fee (8% Commission)</li>
-      <li class="f-red">Unlimited Ad Spends</li>
-      <li class="f-green">24x7 Instant Top Ups</li>
+      <li>Dedicated Account Manager</li>
+      <li>Flat Fee (8% Commission)</li>
+      <li>Unlimited Ad Spends</li>
+      <li>24x7 Instant Top Ups</li>
     </ul>
     <div class="ctas">
       <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">Get an Ad Account <span class="arr">↗</span></a>
@@ -812,6 +810,30 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem('theme', t); } catch (e) {}
 });
+
+// Below 1200px, float the Google Ads and Meta icons beside the feature pills (they reflow at every width).
+// If a pill has no free side space, the icon keeps its CSS spot in the top band.
+function placeSideIcons() {
+  const hero = document.querySelector('.hero').getBoundingClientRect();
+  const pills = document.querySelectorAll('.feats li');
+  [['.pi.gads', 2, 'left'], ['.pi.meta', 3, 'right']].forEach(([sel, i, side]) => {
+    const ic = document.querySelector(sel);
+    ic.style.top = ic.style.left = ic.style.right = '';
+    if (innerWidth >= 1200 || !pills[i]) return;
+    const r = pills[i].getBoundingClientRect(), size = ic.offsetWidth;
+    const top = r.top + (r.height - size) / 2;
+    // free space = gap to the nearest pill at this height (rows can hold pills of different widths)
+    const near = [...pills].map(p => p.getBoundingClientRect()).filter(p => p.top < top + size + 10 && p.bottom > top - 10);
+    const room = side === 'left' ? Math.min(...near.map(p => p.left)) - hero.left : hero.right - Math.max(...near.map(p => p.right));
+    if (room < size + 20) return;
+    ic.style.top = (top - hero.top) + 'px';
+    ic.style[side] = Math.max(8, (room - size) / 2) + 'px';
+    ic.style[side === 'left' ? 'right' : 'left'] = 'auto';
+  });
+}
+placeSideIcons();
+addEventListener('resize', placeSideIcons);
+document.fonts && document.fonts.ready.then(placeSideIcons);
 
 // Tab groups: buttons [data-tab] show the matching [data-panel] inside the same [data-tabs]
 document.querySelectorAll('[data-tabs]').forEach(g => g.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
