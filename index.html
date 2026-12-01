@@ -76,22 +76,9 @@ section{padding:72px 0}
 /* hero stage */
 .stage{position:relative;max-width:1000px;margin:40px auto 0;padding:0 24px 64px}
 .stage::before{content:"";position:absolute;left:5%;right:5%;top:40%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(169,230,90,.45),transparent);filter:blur(16px)}
-.console{position:relative;z-index:1;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -28px rgba(20,60,20,.35);padding:18px 20px 16px;text-align:left}
-.c-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink)}
-.c-head span{display:inline-flex;align-items:center;gap:8px}
-.live{width:8px;height:8px;border-radius:50%;background:#1fbf63;box-shadow:0 0 0 0 rgba(31,191,99,.5);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 7px rgba(31,191,99,0)}100%{box-shadow:0 0 0 0 rgba(31,191,99,0)}}
-.c-badge{background:#e3f8ea;color:var(--green-d);border-radius:999px;padding:3px 10px;font-size:12px}
-.c-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0 6px}
-.c-stats div{display:grid;gap:2px}
-.c-stats b{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
-.c-stats em{font-style:normal;font-size:12px;font-weight:500}
-.c-chart{display:block;width:100%;height:70px}
-.c-chart .ln{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.8s .3s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.c-feed{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;color:var(--text)}
-.c-feed i{flex:none;width:22px;height:22px;border-radius:7px;background:#0d5c35 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9f26b' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
-#feed{transition:opacity .3s}
+.enq-card{position:relative;z-index:1;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -28px rgba(20,60,20,.35);padding:24px;text-align:center}
+.enq-card h3{font-size:1.35rem}
+.enq-card>.muted{font-size:14.5px;margin:4px 0 16px}
 .float{position:absolute;z-index:2;background:var(--card);border-radius:18px;box-shadow:0 18px 40px -16px rgba(20,60,20,.3);padding:14px 16px;text-align:left;font-size:13px;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .f-a{left:0;top:30px;width:220px}
@@ -275,8 +262,6 @@ section{padding:72px 0}
 .cols a:hover{color:#fff}
 .legal{border-top:1px solid #2a2e2a;margin-top:56px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#7d837e}
 
-.enq-box{max-width:560px;margin:0 auto;text-align:center}
-.enq-box>.muted{margin:8px 0 22px}
 .enq-form{display:grid;gap:10px;text-align:left}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .enq-form input,.enq-form select,.enq-form textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -313,18 +298,12 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .hero{padding-top:72px}
   .hero h1{font-size:min(2.3rem,calc((100vw - 32px) / 14.7));line-height:1.2}
   .alert-pill{font-size:13px;margin-bottom:16px}
-  .feats{gap:8px;margin-top:16px}
-  .feats li{font-size:13px;padding:6px 12px 6px 7px}
-  .feats li::before{width:18px;height:18px;font-size:11px}
+  .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px;margin-top:18px}
+  .feats li{border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.3;text-align:left;align-items:center}
+  .feats li::before{flex:none;width:20px;height:20px;font-size:11px}
   .hero .ctas{margin-top:24px;gap:10px}
   .stage{margin-top:28px;padding:0 16px 44px}
-  .console{padding:14px 14px 12px;border-radius:18px}
-  .c-head{font-size:12.5px;padding-bottom:12px}
-  .c-stats{gap:8px}
-  .c-stats b{font-size:16px}
-  .c-stats em{font-size:11px}
-  .c-chart{height:56px}
-  .c-feed{font-size:12px}
+  .enq-card{padding:18px;border-radius:18px}
   .strip{padding:32px 0 36px}
   .strip p{font-size:11.5px;margin-bottom:18px}
   .marq .t{font-size:18px;gap:40px}
@@ -386,7 +365,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 [data-theme="dark"] .managed,[data-theme="dark"] .mcard,[data-theme="dark"] .pk-managed{background:var(--card)}
 [data-theme="dark"] .managed{background:var(--bg)}
 [data-theme="dark"] .step:nth-child(1){background:#2a1619}[data-theme="dark"] .step:nth-child(2){background:#29230f}[data-theme="dark"] .step:nth-child(3){background:#18291b}
-[data-theme="dark"] .risk.low,[data-theme="dark"] .c-badge,[data-theme="dark"] .enq-ok,[data-theme="dark"] .pack:hover{background:rgba(60,207,127,.13)}
+[data-theme="dark"] .risk.low,[data-theme="dark"] .enq-ok,[data-theme="dark"] .pack:hover{background:rgba(60,207,127,.13)}
 [data-theme="dark"] .risk.high,[data-theme="dark"] .alert-pill{background:rgba(224,54,79,.16);color:#ff95a5}
 [data-theme="dark"] .tier .ribbon,[data-theme="dark"] .road li:last-child::before{color:#062b16}
 [data-theme="dark"] .lane.inr .lane-cta:hover{color:#062b16}
@@ -447,19 +426,23 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
       <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! I want my ads managed by your team.">Get Ads Managed</a>
     </div>
   </div>
-  <div class="stage" aria-hidden="true">
-    <div class="float f-a"><div class="k">WhatsApp · Nexus Bee</div><div class="bubble">Your agency account is live and shared to your BM ✓</div></div>
-    <div class="console">
-      <div class="c-head"><span><i class="live"></i>NB-2741 · Agency ad account</span><span class="c-badge">Active</span></div>
-      <div class="c-stats">
-        <div><span class="k">Spend today</span><b>₹86,400</b><em class="up">▲ 18% today</em></div>
-        <div><span class="k">Spend tier</span><b>High-limit</b><em class="up">Room to scale</em></div>
-        <div><span class="k">Backup</span><b>Ready</b><em class="up">Covered</em></div>
+  <div class="stage">
+    <div class="float f-a" aria-hidden="true"><div class="k">WhatsApp · Nexus Bee</div><div class="bubble">Your agency account is live and shared to your BM ✓</div></div>
+    <div class="enq-card" id="enquiry">
+      <h3>Send an enquiry</h3>
+      <p class="muted">Leave your details and we'll reply on WhatsApp.</p>
+      <form class="enq-form" id="enqForm">
+      <div class="row2">
+        <input id="enq-name" name="name" required autocomplete="name" placeholder="Name *" aria-label="Name">
+        <input id="enq-phone" name="phone" type="tel" inputmode="tel" required pattern="[0-9+ ]{10,15}" autocomplete="tel" placeholder="WhatsApp number *" aria-label="WhatsApp number" title="10 to 15 digits">
       </div>
-      <svg class="c-chart" viewBox="0 0 520 70" preserveAspectRatio="none"><defs><linearGradient id="gC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0a8f4c" stop-opacity=".22"/><stop offset="1" stop-color="#0a8f4c" stop-opacity="0"/></linearGradient></defs><path d="M0 58 C50 54 70 40 120 44 S190 58 240 42 S320 30 370 26 S460 10 520 6 V70 H0Z" fill="url(#gC)"/><path class="ln" d="M0 58 C50 54 70 40 120 44 S190 58 240 42 S320 30 370 26 S460 10 520 6" fill="none" stroke="#0a8f4c" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
-      <div class="c-feed"><i></i><span id="feed">Account NB-2763 shared to your BM · just now</span></div>
+      <select id="enq-interest" name="interest" required aria-label="Interested in"><option value="" disabled selected>Interested in *</option><option>Unverified account</option><option>Verified account</option><option>Replacement verified account</option><option>Account + managed ads</option><option>Not sure yet</option></select>
+      <textarea id="enq-msg" name="message" rows="3" placeholder="Message (optional)" aria-label="Message"></textarea>
+      <button class="btn btn-dark enq-submit" type="submit">Send on WhatsApp <span class="arr">↗</span></button>
+      <div class="enq-ok" id="enqOk" hidden>WhatsApp didn't open? <a id="enqLink" href="#" target="_blank" rel="noopener">Tap here to send</a>.</div>
+    </form>
     </div>
-    <div class="float f-c"><div class="shield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d5c35" stroke-width="2.4"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="k">Replacement cover</div><div class="strong">Backup account ready</div></div>
+    <div class="float f-c" aria-hidden="true"><div class="shield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d5c35" stroke-width="2.4"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="k">Replacement cover</div><div class="strong">Backup account ready</div></div>
   </div>
 </section>
 
@@ -731,25 +714,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
     </div>
   </div>
 </section>
-<!-- ENQUIRY FORM: submits by opening WhatsApp with the answers pre-filled (no server needed) -->
-<section id="enquiry">
-  <div class="wrap">
-    <div class="enq-box">
-      <h2>Send an enquiry</h2>
-      <p class="muted">Leave your details and we'll reply on WhatsApp.</p>
-      <form class="enq-form" id="enqForm">
-        <div class="row2">
-          <input id="enq-name" name="name" required autocomplete="name" placeholder="Name *" aria-label="Name">
-          <input id="enq-phone" name="phone" type="tel" inputmode="tel" required pattern="[0-9+ ]{10,15}" autocomplete="tel" placeholder="WhatsApp number *" aria-label="WhatsApp number" title="10 to 15 digits">
-        </div>
-        <select id="enq-interest" name="interest" required aria-label="Interested in"><option value="" disabled selected>Interested in *</option><option>Unverified account</option><option>Verified account</option><option>Replacement verified account</option><option>Account + managed ads</option><option>Not sure yet</option></select>
-        <textarea id="enq-msg" name="message" rows="3" placeholder="Message (optional)" aria-label="Message"></textarea>
-        <button class="btn btn-dark enq-submit" type="submit">Send on WhatsApp <span class="arr">↗</span></button>
-        <div class="enq-ok" id="enqOk" hidden>WhatsApp didn't open? <a id="enqLink" href="#" target="_blank" rel="noopener">Tap here to send</a>.</div>
-      </form>
-    </div>
-  </div>
-</section>
+
 </main>
 
 <!-- DARK FOOTER + CTA -->
@@ -816,19 +781,25 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 function placeSideIcons() {
   const hero = document.querySelector('.hero').getBoundingClientRect();
   const pills = document.querySelectorAll('.feats li');
-  [['.pi.gads', 2, 'left'], ['.pi.meta', 3, 'right']].forEach(([sel, i, side]) => {
+  const blocks = [...pills, document.querySelector('.alert-pill')].map(p => p.getBoundingClientRect());
+  // try beside a pill first, then beside the "restricted again?" tag
+  [['.pi.gads', [pills[2], document.querySelector('.alert-pill')], 'left'], ['.pi.meta', [pills[3], document.querySelector('.alert-pill')], 'right']].forEach(([sel, anchors, side]) => {
     const ic = document.querySelector(sel);
     ic.style.top = ic.style.left = ic.style.right = '';
-    if (innerWidth >= 1200 || !pills[i]) return;
-    const r = pills[i].getBoundingClientRect(), size = ic.offsetWidth;
-    const top = r.top + (r.height - size) / 2;
-    // free space = gap to the nearest pill at this height (rows can hold pills of different widths)
-    const near = [...pills].map(p => p.getBoundingClientRect()).filter(p => p.top < top + size + 10 && p.bottom > top - 10);
-    const room = side === 'left' ? Math.min(...near.map(p => p.left)) - hero.left : hero.right - Math.max(...near.map(p => p.right));
-    if (room < size + 20) return;
-    ic.style.top = (top - hero.top) + 'px';
-    ic.style[side] = Math.max(8, (room - size) / 2) + 'px';
-    ic.style[side === 'left' ? 'right' : 'left'] = 'auto';
+    if (innerWidth >= 1200) return;
+    const size = ic.offsetWidth;
+    for (const a of anchors) {
+      if (!a) continue;
+      const r = a.getBoundingClientRect(), top = r.top + (r.height - size) / 2;
+      // free space = gap to the nearest block at this height (rows can hold items of different widths)
+      const near = blocks.filter(p => p.top < top + size + 10 && p.bottom > top - 10);
+      const room = side === 'left' ? Math.min(...near.map(p => p.left)) - hero.left : hero.right - Math.max(...near.map(p => p.right));
+      if (room < size + 20) continue;
+      ic.style.top = (top - hero.top) + 'px';
+      ic.style[side] = Math.max(8, (room - size) / 2) + 'px';
+      ic.style[side === 'left' ? 'right' : 'left'] = 'auto';
+      return;
+    }
   });
 }
 placeSideIcons();
@@ -844,13 +815,6 @@ document.querySelectorAll('[data-tabs]').forEach(g => g.querySelectorAll('[data-
 // Floating WhatsApp appears after the hero so it never covers the hero buttons
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 500), { passive: true });
 
-// Hero console: rotating activity feed (sample events)
-const feedMsgs = ['Account NB-2763 shared to your BM · just now', 'UPI top-up ₹50,000 credited to ad spend', 'Backup account NB-2741-B ready', 'USDT top-up $1,200 credited · USD lane', 'Creative test #5 launched by your media buyer'];
-const feed = document.getElementById('feed'); let fi = 0;
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-  feed.style.opacity = 0;
-  setTimeout(() => { feed.textContent = feedMsgs[fi = (fi + 1) % feedMsgs.length]; feed.style.opacity = 1; }, 300);
-}, 2800);
 
 </script>
 </body>
