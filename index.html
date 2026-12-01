@@ -56,7 +56,7 @@ section{padding:72px 0}
 .hero{position:relative;padding:48px 0 0;text-align:center;overflow:hidden}
 /* floating platform icons (desktop) / inline row (tablet & phone) */
 .plat{position:absolute;inset:0;pointer-events:none}
-.feats{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;margin:22px auto 0}
+.feats{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px;margin:28px auto 0}
 .feats li{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;box-shadow:0 8px 18px -12px rgba(0,0,0,.4)}
 .feats li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);font-size:12px}
 .f-amber{background:#f2a516;color:#2a1a00!important}.f-amber::before{background:rgba(0,0,0,.12)!important}
@@ -73,18 +73,6 @@ section{padding:72px 0}
 .hero h1 span{display:block;white-space:nowrap}
 .relief{font-style:normal;color:var(--green)}
 /* hero highlight card: label pill on the border, one bold line, pain/gain chips, footer */
-.hl{position:relative;max-width:680px;margin:32px auto 0;padding:20px 30px 18px;border-radius:var(--r);background:linear-gradient(100deg,#f4fde3 0%,#e3f9b6 60%,#c9f07e 100%);border:1px solid var(--line);box-shadow:0 20px 50px -24px rgba(80,140,20,.35)}
-.hl-tag{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(13,92,53,.18);color:var(--green-d);font-size:11px;font-weight:600;letter-spacing:.08em;white-space:nowrap}
-.hl-tag i{width:6px;height:6px;border-radius:50%;background:#0a8f4c;box-shadow:0 0 0 3px rgba(10,143,76,.15)}
-.hl p{font-size:19px;font-weight:500;color:var(--ink);line-height:1.45}
-.hl p b{color:var(--green);font-weight:600}
-.hl-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
-.hl-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:14.5px;font-weight:600}
-.hl-chips .no{background:#fde8eb;color:#b4233a;border:1px solid var(--line)}
-.hl-chips .yes{background:var(--card);color:var(--green-d);border:1px solid var(--line)}
-.hl-chips .no::before{content:"✕"}
-.hl-chips .yes::before{content:"✓"}
-.hl small{display:block;margin-top:14px;font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--green)}
 .hero .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:26px}
 
 /* hero stage */
@@ -329,11 +317,6 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .feats{gap:8px;margin-top:16px}
   .feats li{font-size:13px;padding:6px 12px 6px 7px}
   .feats li::before{width:18px;height:18px;font-size:11px}
-  .hl{margin-top:24px;padding:16px 16px 14px}
-  .hl p{font-size:16px}
-  .hl-chips{gap:8px}
-  .hl-chips span{font-size:13px;padding:7px 11px}
-  .hl small{font-size:10.5px;letter-spacing:.1em}
   .hero .ctas{margin-top:24px;gap:10px}
   .stage{margin-top:28px;padding:0 16px 44px}
   .console{padding:14px 14px 12px;border-radius:18px}
@@ -397,8 +380,6 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 
 /* ---------- DARK MODE ---------- */
 [data-theme="dark"]{color-scheme:dark;--bg:#0b0e0c;--card:#131815;--soft:#171d19;--line:#26302a;--ink:#eef2ee;--text:#c8cfc9;--muted:#8e978f;--cream:#121713;--dark:#060807;--green:#3ccf7f;--green-d:#8be3b0;--lime-2:#1d3424;--btn-bg:#c9f26b;--btn-fg:#0b0c0b}
-[data-theme="dark"] .hl{background:linear-gradient(100deg,#12241a,#163221 60%,#1c4227)}
-[data-theme="dark"] .hl-tag{background:rgba(255,255,255,.06)}
 [data-theme="dark"] .g-blue{background:linear-gradient(135deg,#13222e,#131a20)}
 [data-theme="dark"] .g-pink{background:linear-gradient(135deg,#2a161c,#1c1416)}
 [data-theme="dark"] .g-lime{background:linear-gradient(135deg,#1b2b14,#24391a)}
@@ -407,7 +388,7 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
 [data-theme="dark"] .managed{background:var(--bg)}
 [data-theme="dark"] .step:nth-child(1){background:#2a1619}[data-theme="dark"] .step:nth-child(2){background:#29230f}[data-theme="dark"] .step:nth-child(3){background:#18291b}
 [data-theme="dark"] .risk.low,[data-theme="dark"] .c-badge,[data-theme="dark"] .enq-ok,[data-theme="dark"] .pack:hover{background:rgba(60,207,127,.13)}
-[data-theme="dark"] .risk.high,[data-theme="dark"] .alert-pill,[data-theme="dark"] .hl-chips .no{background:rgba(224,54,79,.16);color:#ff95a5}
+[data-theme="dark"] .risk.high,[data-theme="dark"] .alert-pill{background:rgba(224,54,79,.16);color:#ff95a5}
 [data-theme="dark"] .tier .ribbon,[data-theme="dark"] .road li:last-child::before{color:#062b16}
 [data-theme="dark"] .lane.inr .lane-cta:hover{color:#062b16}
 [data-theme="dark"] .mini{border-color:#1f3626}
@@ -462,12 +443,6 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
       <li class="f-red">Unlimited Ad Spends</li>
       <li class="f-green">24x7 Instant Top Ups</li>
     </ul>
-    <div class="hl">
-      <span class="hl-tag"><i></i>AGENCY AD ACCOUNT</span>
-      <p>Restricted again? Get a <b>fresh agency ad account</b> shared to your Business Manager <b>today</b>.</p>
-      <div class="hl-chips"><span class="no">No more appeal loops</span><span class="yes">Ads live again in hours</span></div>
-      <small>REPLACEMENT COVER INCLUDED · ACROSS INDIA</small>
-    </div>
     <div class="ctas">
       <a class="btn btn-dark" href="#contact" data-wa="Hi Nexus Bee! I want a Meta agency ad account.">Get an Ad Account <span class="arr">↗</span></a>
       <a class="btn btn-line" href="#contact" data-wa="Hi Nexus Bee! I want my ads managed by your team.">Get Ads Managed</a>
