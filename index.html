@@ -205,12 +205,15 @@ section{padding:72px 0}
 /* industries */
 .ind-vis{margin-top:24px;border-radius:var(--r);height:340px;position:relative;overflow:hidden}
 .ind-vis .ui{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(320px,80%);display:grid;gap:10px}
-.ind-vis .big{position:absolute;left:6%;bottom:8%;font-size:clamp(4rem,10vw,8rem);font-weight:700;letter-spacing:-.06em;line-height:.9;color:rgba(255,255,255,.75)}
+.ind-vis .art{position:absolute;left:3%;bottom:0;width:min(56%,520px);height:92%}
+.ind-vis .ui{z-index:1}
 .ind-1{background:linear-gradient(120deg,#e8a86b,#f6d29f 50%,#f8e9cf)}
 .ind-2{background:linear-gradient(120deg,#7b6be6,#b9adf7 55%,#e5e0fd)}
 .ind-3{background:linear-gradient(120deg,#4ba4e0,#a7d6f5 55%,#e4f3fd)}
 .ind-4{background:linear-gradient(120deg,#37b26c,#9fe0b9 55%,#e1f7ea)}
 .ind-5{background:linear-gradient(120deg,#1c2a22,#3d5a48 55%,#87a493)}
+.ind-6{background:radial-gradient(500px 300px at 20% 100%,rgba(255,61,154,.35),transparent 70%),linear-gradient(120deg,#12082e,#2b1468 55%,#5b2bd1)}
+.ind-7{background:radial-gradient(500px 300px at 30% 100%,rgba(56,225,255,.18),transparent 70%),linear-gradient(120deg,#050f22,#0b2350 60%,#123a7a)}
 .ind-txt{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px;align-items:start}
 .ind-txt h3{font-size:clamp(1.5rem,2.6vw,2rem)}
 .ind-txt .tags{margin:14px 0 0}
@@ -449,9 +452,9 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
   .m1,.m2{display:none}
   .timeline{grid-template-columns:1fr}
   .cta{padding:26px}
-  .ind-vis{height:300px}
+  .ind-vis{height:470px}
   .ind-vis .ui{right:5%;top:auto;bottom:6%;transform:none}
-  .ind-vis .big{top:8%;bottom:auto}
+  .ind-vis .art{left:0;right:0;margin:0 auto;top:3%;bottom:auto;width:92%;height:52%}
   .b{padding:24px;min-height:300px}
   .hero .ctas .btn{width:100%;justify-content:center}
 }
@@ -772,32 +775,82 @@ body:not(.scrolled) .wa{opacity:0;transform:translateY(12px);pointer-events:none
       <span class="eyebrow">Industry solutions</span>
       <h2 style="margin-top:14px">Your industry's ad account problems, already solved.</h2>
       <p class="muted" style="margin:12px 0 26px">A matching lane and setup for your category, not a one-size-fits-all account.</p>
-      <div class="pills green" role="tablist" aria-label="Industries">
-        <button role="tab" aria-selected="true" data-tab="i1">E-commerce & D2C</button>
-        <button role="tab" aria-selected="false" data-tab="i2">Coaching & Info</button>
-        <button role="tab" aria-selected="false" data-tab="i3">Real Estate</button>
-        <button role="tab" aria-selected="false" data-tab="i4">Local Business</button>
-        <button role="tab" aria-selected="false" data-tab="i5">Finance & Crypto Edu</button>
-      </div>
+      <div class="pills green" role="tablist" aria-label="Industries"><button role="tab" aria-selected="true" data-tab="i1">E-commerce & D2C</button><button role="tab" aria-selected="false" data-tab="i6">Gaming</button><button role="tab" aria-selected="false" data-tab="i7">Forex</button><button role="tab" aria-selected="false" data-tab="i2">Coaching & Info</button><button role="tab" aria-selected="false" data-tab="i3">Real Estate</button><button role="tab" aria-selected="false" data-tab="i4">Local Business</button><button role="tab" aria-selected="false" data-tab="i5">Finance & Crypto Edu</button></div>
     </div>
     <div data-panel="i1">
-      <div class="ind-vis ind-1" aria-hidden="true"><span class="big">D2C</span><div class="ui"><div class="panelcard"><div class="k">ROAS · 7d</div><div class="v">3.8x <span class="up">▲</span></div></div><div class="darkcard" style="width:auto"><span class="tagok">Scaling</span><div style="margin-top:8px;font-size:13px">Budget raised ₹20k → ₹35k/day</div></div></div></div>
+      <div class="ind-vis ind-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><ellipse cx="200" cy="286" rx="170" ry="10" fill="#000" opacity=".08"/>
+<rect x="60" y="150" width="110" height="130" rx="10" fill="#fff7ec"/><rect x="60" y="150" width="110" height="26" rx="10" fill="#f3d6b0"/><path d="M90 150v-18a25 25 0 0 1 50 0v18" fill="none" stroke="#c9813e" stroke-width="7" stroke-linecap="round"/>
+<rect x="150" y="96" width="130" height="184" rx="14" fill="#fff"/><path d="M182 96V72a33 33 0 0 1 66 0v24" fill="none" stroke="#b9692a" stroke-width="9" stroke-linecap="round"/><rect x="150" y="96" width="130" height="34" rx="14" fill="#ffd8a8"/>
+<rect x="176" y="160" width="78" height="60" rx="10" fill="#f6e3cb"/><circle cx="215" cy="190" r="16" fill="#e58b3a"/><rect x="176" y="234" width="50" height="8" rx="4" fill="#e9c9a3"/><rect x="176" y="250" width="34" height="8" rx="4" fill="#0a8f4c"/>
+<rect x="268" y="200" width="88" height="80" rx="10" fill="#e58b3a"/><rect x="268" y="200" width="88" height="20" rx="10" fill="#c86f24"/><rect x="306" y="200" width="12" height="80" fill="#f7c48d"/>
+<g transform="rotate(-14 330 120)"><rect x="296" y="98" width="72" height="40" rx="8" fill="#0d5c35"/><circle cx="308" cy="118" r="5" fill="#fff"/><text x="322" y="124" font-size="17" font-weight="700" fill="#c9f26b" font-family="Poppins,sans-serif">-30%</text></g></svg><div class="ui"><div class="panelcard"><div class="k">ROAS · 7d</div><div class="v">3.8x <span class="up">▲</span></div></div><div class="darkcard" style="width:auto"><span class="tagok">Scaling</span><div style="margin-top:8px;font-size:13px">Budget raised ₹20k → ₹35k/day</div></div></div></div>
       <div class="ind-txt"><h3>Scale winning products without hitting spend limits.</h3><div><p class="muted">Sale seasons need accounts that can take sudden budget jumps. Agency accounts give D2C brands the headroom to scale, plus backups for peak weeks.</p><div class="tags"><span>INR lane</span><span>Verified accounts recommended</span></div></div></div>
     </div>
+    <div data-panel="i6" hidden>
+      <div class="ind-vis ind-6" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="gpad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1a5e"/><stop offset="1" stop-color="#160b33"/></linearGradient></defs>
+<g opacity=".35" stroke="#a87bff" stroke-width="1"><path d="M0 250H400M0 270H400M0 290H400"/><path d="M200 230L20 300M200 230L120 300M200 230L280 300M200 230L380 300"/></g>
+<path d="M86 196c-26 0-42 30-36 62 4 22 24 30 40 18l28-22h164l28 22c16 12 36 4 40-18 6-32-10-62-36-62z" fill="url(#gpad)" stroke="#7b4dff" stroke-width="3"/>
+<rect x="96" y="214" width="12" height="40" rx="3" fill="#e9e3ff"/><rect x="82" y="228" width="40" height="12" rx="3" fill="#e9e3ff"/>
+<circle cx="300" cy="222" r="9" fill="#ff3d9a"/><circle cx="322" cy="240" r="9" fill="#38e1ff"/><circle cx="278" cy="240" r="9" fill="#ffd23d"/><circle cx="300" cy="258" r="9" fill="#3ddc84"/>
+<circle cx="170" cy="252" r="14" fill="#140a2e" stroke="#7b4dff" stroke-width="3"/><circle cx="230" cy="252" r="14" fill="#140a2e" stroke="#7b4dff" stroke-width="3"/>
+<g fill="#ffd23d"><circle cx="70" cy="70" r="16"/><circle cx="110" cy="44" r="11"/></g><g fill="#c48a00" font-family="Poppins,sans-serif" font-weight="800"><text x="64" y="76" font-size="16">$</text></g>
+<g fill="#3ddc84"><rect x="180" y="40" width="10" height="10"/><rect x="210" y="40" width="10" height="10"/><rect x="170" y="50" width="60" height="10"/><rect x="160" y="60" width="80" height="10"/><rect x="170" y="70" width="10" height="10"/><rect x="220" y="70" width="10" height="10"/></g>
+<g fill="#140a2e"><rect x="180" y="60" width="10" height="10"/><rect x="210" y="60" width="10" height="10"/></g>
+<rect x="250" y="96" width="112" height="40" rx="20" fill="#ff3d9a"/><text x="306" y="122" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Poppins,sans-serif" letter-spacing="1">LEVEL UP</text>
+<path d="M40 150l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#38e1ff"/><path d="M350 40l3 7 8 1-6 5 2 8-7-5-7 5 2-8-6-5 8-1z" fill="#ffd23d"/></svg><div class="ui"><div class="panelcard"><div class="k">App installs · 7d</div><div class="v">18,420 <span class="up">▲</span></div></div><div class="panelcard"><div class="k">Cost per install</div><b class="strong">₹14</b></div></div></div>
+      <div class="ind-txt"><h3>Drive installs for mobile games at scale.</h3><div><p class="muted">Game launches and live events need high daily budgets and fast creative testing. Agency accounts handle install campaigns across Meta and Google without spend caps getting in the way.</p><div class="tags"><span>Meta & Google</span><span>Verified accounts recommended</span></div></div></div>
+    </div>
+    <div data-panel="i7" hidden>
+      <div class="ind-vis ind-7" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><g stroke="#ffffff" stroke-opacity=".08"><path d="M20 60H390M20 110H390M20 160H390M20 210H390M20 260H390"/></g>
+<path d="M20 240 L70 220 L110 230 L150 190 L190 200 L230 150 L270 165 L310 115 L350 120 L385 80" fill="none" stroke="#38e1ff" stroke-width="2.5" stroke-dasharray="5 5" opacity=".7"/>
+<g stroke-width="2">
+<line x1="45" y1="205" x2="45" y2="262" stroke="#ff5470"/><rect x="37" y="214" width="16" height="36" rx="2" fill="#ff5470"/>
+<line x1="80" y1="200" x2="80" y2="250" stroke="#22d07c"/><rect x="72" y="212" width="16" height="28" rx="2" fill="#22d07c"/>
+<line x1="115" y1="190" x2="115" y2="246" stroke="#22d07c"/><rect x="107" y="198" width="16" height="36" rx="2" fill="#22d07c"/>
+<line x1="150" y1="176" x2="150" y2="222" stroke="#ff5470"/><rect x="142" y="186" width="16" height="22" rx="2" fill="#ff5470"/>
+<line x1="185" y1="160" x2="185" y2="218" stroke="#22d07c"/><rect x="177" y="168" width="16" height="38" rx="2" fill="#22d07c"/>
+<line x1="220" y1="140" x2="220" y2="190" stroke="#22d07c"/><rect x="212" y="148" width="16" height="30" rx="2" fill="#22d07c"/>
+<line x1="255" y1="136" x2="255" y2="182" stroke="#ff5470"/><rect x="247" y="146" width="16" height="24" rx="2" fill="#ff5470"/>
+<line x1="290" y1="106" x2="290" y2="170" stroke="#22d07c"/><rect x="282" y="116" width="16" height="40" rx="2" fill="#22d07c"/>
+<line x1="325" y1="96" x2="325" y2="140" stroke="#22d07c"/><rect x="317" y="104" width="16" height="26" rx="2" fill="#22d07c"/>
+</g>
+<rect x="20" y="22" width="122" height="30" rx="8" fill="#0f2a52" stroke="#2c5aa0"/><text x="32" y="42" font-size="13" font-weight="700" fill="#fff" font-family="Poppins,sans-serif">EUR/USD</text><text x="100" y="42" font-size="12" font-weight="600" fill="#22d07c" font-family="Poppins,sans-serif">+0.6%</text>
+<rect x="335" y="64" width="54" height="22" rx="6" fill="#22d07c"/><text x="362" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#06142b" font-family="Poppins,sans-serif">1.0874</text></svg><div class="ui"><div class="panelcard"><div class="k">Leads · 7d</div><div class="v">860 <span class="up">▲</span></div></div><div class="darkcard" style="width:auto"><span class="tagok">USD lane</span><div style="margin-top:8px;font-size:13px">Risk disclaimer added ✓</div></div></div></div>
+      <div class="ind-txt"><h3>Run forex education and broker lead campaigns the compliant way.</h3><div><p class="muted">Forex is one of the most strictly reviewed categories. We run it on USD agency accounts with a longer trust history, with risk disclaimers and policy-checked creatives.</p><div class="tags"><span>USD lane</span><span>Managed ads recommended</span></div></div></div>
+    </div>
     <div data-panel="i2" hidden>
-      <div class="ind-vis ind-2" aria-hidden="true"><span class="big">INFO</span><div class="ui"><div class="panelcard"><div class="k">Webinar signups</div><div class="v">2,310</div></div><div class="panelcard"><div class="k">Ad review</div><b class="strong">Policy-checked ✓</b></div></div></div>
+      <div class="ind-vis ind-2" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><rect x="40" y="70" width="270" height="170" rx="12" fill="#1d1640"/><rect x="50" y="80" width="250" height="140" rx="6" fill="#2a2160"/>
+<g fill="#4b3c9e"><rect x="60" y="90" width="112" height="60" rx="6"/><rect x="178" y="90" width="112" height="60" rx="6"/><rect x="60" y="154" width="72" height="56" rx="6"/><rect x="138" y="154" width="72" height="56" rx="6"/><rect x="216" y="154" width="74" height="56" rx="6"/></g>
+<g fill="#e4dcff"><circle cx="116" cy="114" r="12"/><circle cx="234" cy="114" r="12"/><circle cx="96" cy="176" r="9"/><circle cx="174" cy="176" r="9"/><circle cx="253" cy="176" r="9"/></g>
+<g fill="#b9adf7"><path d="M98 146a18 12 0 0 1 36 0z"/><path d="M216 146a18 12 0 0 1 36 0z"/><path d="M83 208a13 9 0 0 1 26 0z"/><path d="M161 208a13 9 0 0 1 26 0z"/><path d="M240 208a13 9 0 0 1 26 0z"/></g>
+<path d="M20 240h310l-14 18H34z" fill="#3a2f7a"/><rect x="62" y="84" width="44" height="18" rx="9" fill="#ff4d6d"/><text x="84" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Poppins,sans-serif">LIVE</text>
+<circle cx="340" cy="90" r="34" fill="#fff"/><path d="M332 74l24 16-24 16z" fill="#7b6be6"/></svg><div class="ui"><div class="panelcard"><div class="k">Webinar signups</div><div class="v">2,310</div></div><div class="panelcard"><div class="k">Ad review</div><b class="strong">Policy-checked ✓</b></div></div></div>
       <div class="ind-txt"><h3>Run webinar and course funnels without constant disapprovals.</h3><div><p class="muted">Info products are reviewed strictly. Our USD lane plus policy-first copy review keeps funnels running. No income guarantees, no misleading claims.</p><div class="tags"><span>USD lane</span><span>Managed ads recommended</span></div></div></div>
     </div>
     <div data-panel="i3" hidden>
-      <div class="ind-vis ind-3" aria-hidden="true"><span class="big">LEADS</span><div class="ui"><div class="panelcard"><div class="k">Site-visit leads</div><div class="v">486</div></div><div class="panelcard"><div class="k">Cost per lead</div><b class="strong">₹212</b></div></div></div>
+      <div class="ind-vis ind-3" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><g fill="#2a6fb0"><rect x="40" y="120" width="70" height="170"/><rect x="250" y="80" width="80" height="210"/></g>
+<g fill="#1e5a94"><rect x="120" y="60" width="110" height="230"/><rect x="335" y="160" width="50" height="130"/></g>
+<g fill="#cfe9fb" opacity=".9"><rect x="136" y="78" width="14" height="14" rx="2"/><rect x="136" y="104" width="14" height="14" rx="2"/><rect x="136" y="130" width="14" height="14" rx="2"/><rect x="136" y="156" width="14" height="14" rx="2"/><rect x="136" y="182" width="14" height="14" rx="2"/><rect x="136" y="208" width="14" height="14" rx="2"/><rect x="136" y="234" width="14" height="14" rx="2"/><rect x="136" y="260" width="14" height="14" rx="2"/><rect x="162" y="78" width="14" height="14" rx="2"/><rect x="162" y="104" width="14" height="14" rx="2"/><rect x="162" y="130" width="14" height="14" rx="2"/><rect x="162" y="156" width="14" height="14" rx="2"/><rect x="162" y="182" width="14" height="14" rx="2"/><rect x="162" y="208" width="14" height="14" rx="2"/><rect x="162" y="234" width="14" height="14" rx="2"/><rect x="162" y="260" width="14" height="14" rx="2"/><rect x="188" y="78" width="14" height="14" rx="2"/><rect x="188" y="104" width="14" height="14" rx="2"/><rect x="188" y="130" width="14" height="14" rx="2"/><rect x="188" y="156" width="14" height="14" rx="2"/><rect x="188" y="182" width="14" height="14" rx="2"/><rect x="188" y="208" width="14" height="14" rx="2"/><rect x="188" y="234" width="14" height="14" rx="2"/><rect x="188" y="260" width="14" height="14" rx="2"/><rect x="210" y="78" width="14" height="14" rx="2"/><rect x="210" y="104" width="14" height="14" rx="2"/><rect x="210" y="130" width="14" height="14" rx="2"/><rect x="210" y="156" width="14" height="14" rx="2"/><rect x="210" y="182" width="14" height="14" rx="2"/><rect x="210" y="208" width="14" height="14" rx="2"/><rect x="210" y="234" width="14" height="14" rx="2"/><rect x="210" y="260" width="14" height="14" rx="2"/><rect x="52" y="136" width="12" height="12" rx="2"/><rect x="52" y="160" width="12" height="12" rx="2"/><rect x="52" y="184" width="12" height="12" rx="2"/><rect x="52" y="208" width="12" height="12" rx="2"/><rect x="52" y="232" width="12" height="12" rx="2"/><rect x="52" y="256" width="12" height="12" rx="2"/><rect x="84" y="136" width="12" height="12" rx="2"/><rect x="84" y="160" width="12" height="12" rx="2"/><rect x="84" y="184" width="12" height="12" rx="2"/><rect x="84" y="208" width="12" height="12" rx="2"/><rect x="84" y="232" width="12" height="12" rx="2"/><rect x="84" y="256" width="12" height="12" rx="2"/><rect x="264" y="96" width="12" height="12" rx="2"/><rect x="264" y="120" width="12" height="12" rx="2"/><rect x="264" y="144" width="12" height="12" rx="2"/><rect x="264" y="168" width="12" height="12" rx="2"/><rect x="264" y="192" width="12" height="12" rx="2"/><rect x="264" y="216" width="12" height="12" rx="2"/><rect x="264" y="240" width="12" height="12" rx="2"/><rect x="264" y="264" width="12" height="12" rx="2"/><rect x="288" y="96" width="12" height="12" rx="2"/><rect x="288" y="120" width="12" height="12" rx="2"/><rect x="288" y="144" width="12" height="12" rx="2"/><rect x="288" y="168" width="12" height="12" rx="2"/><rect x="288" y="192" width="12" height="12" rx="2"/><rect x="288" y="216" width="12" height="12" rx="2"/><rect x="288" y="240" width="12" height="12" rx="2"/><rect x="288" y="264" width="12" height="12" rx="2"/><rect x="310" y="96" width="12" height="12" rx="2"/><rect x="310" y="120" width="12" height="12" rx="2"/><rect x="310" y="144" width="12" height="12" rx="2"/><rect x="310" y="168" width="12" height="12" rx="2"/><rect x="310" y="192" width="12" height="12" rx="2"/><rect x="310" y="216" width="12" height="12" rx="2"/><rect x="310" y="240" width="12" height="12" rx="2"/><rect x="310" y="264" width="12" height="12" rx="2"/></g>
+<rect x="0" y="286" width="400" height="14" fill="#174a7a"/>
+<g transform="translate(300 18)"><path d="M30 0a26 26 0 0 0-26 26c0 20 26 44 26 44s26-24 26-44A26 26 0 0 0 30 0z" fill="#ff5a5f"/><circle cx="30" cy="26" r="10" fill="#fff"/></g></svg><div class="ui"><div class="panelcard"><div class="k">Site-visit leads</div><div class="v">486</div></div><div class="panelcard"><div class="k">Cost per lead</div><b class="strong">₹212</b></div></div></div>
       <div class="ind-txt"><h3>Steady lead flow for every project launch.</h3><div><p class="muted">Run lead forms and WhatsApp campaigns across multiple projects on accounts that don't stall at launch time.</p><div class="tags"><span>INR lane</span><span>Account access or managed</span></div></div></div>
     </div>
     <div data-panel="i4" hidden>
-      <div class="ind-vis ind-4" aria-hidden="true"><span class="big">LOCAL</span><div class="ui"><div class="panelcard"><div class="k">WhatsApp enquiries</div><div class="v">142 / week</div></div><div class="bubble">Hi, is the 6pm slot available today?</div></div></div>
+      <div class="ind-vis ind-4" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><rect x="60" y="120" width="240" height="160" rx="6" fill="#fff"/><rect x="60" y="120" width="240" height="20" fill="#e9f7ef"/>
+<path d="M50 96h260l-10 36H60z" fill="#0a8f4c"/><g fill="#fff"><path d="M50 96h13l-3 36h-12z"/><path d="M76 96h13l-3 36h-12z"/><path d="M102 96h13l-3 36h-12z"/><path d="M128 96h13l-3 36h-12z"/><path d="M154 96h13l-3 36h-12z"/><path d="M180 96h13l-3 36h-12z"/><path d="M206 96h13l-3 36h-12z"/><path d="M232 96h13l-3 36h-12z"/><path d="M258 96h13l-3 36h-12z"/><path d="M284 96h13l-3 36h-12z"/></g>
+<path d="M56 132a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0" fill="#0a8f4c"/>
+<rect x="84" y="170" width="90" height="70" rx="6" fill="#bfe8d0"/><rect x="200" y="170" width="70" height="110" rx="6" fill="#3a7a55"/><circle cx="256" cy="226" r="4" fill="#ffd23d"/>
+<rect x="100" y="182" width="58" height="22" rx="4" fill="#fff"/><text x="129" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#0a8f4c" font-family="Poppins,sans-serif">OPEN</text>
+<g transform="translate(318 30)"><path d="M28 0a24 24 0 0 0-24 24c0 18 24 42 24 42s24-24 24-42A24 24 0 0 0 28 0z" fill="#ea4335"/><circle cx="28" cy="24" r="9" fill="#fff"/></g>
+<rect x="0" y="280" width="400" height="20" fill="#2f9e5b"/></svg><div class="ui"><div class="panelcard"><div class="k">WhatsApp enquiries</div><div class="v">142 / week</div></div><div class="bubble">Hi, is the 6pm slot available today?</div></div></div>
       <div class="ind-txt"><h3>Pay in rupees, get walk-ins, skip learning Ads Manager.</h3><div><p class="muted">Clinics, salons, gyms and restaurants: we provide the account and run the ads, and you get enquiries on WhatsApp.</p><div class="tags"><span>INR lane</span><span>Managed growth recommended</span></div></div></div>
     </div>
     <div data-panel="i5" hidden>
-      <div class="ind-vis ind-5" aria-hidden="true"><span class="big">FIN</span><div class="ui"><div class="panelcard"><div class="k">Account</div><b class="strong">USD · Trust history ✓</b></div><div class="panelcard"><div class="k">Compliance</div><b class="strong">Disclaimers added ✓</b></div></div></div>
+      <div class="ind-vis ind-5" aria-hidden="true"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><g><ellipse cx="110" cy="262" rx="52" ry="14" fill="#c9a227"/><rect x="58" y="214" width="104" height="48" fill="#e7bd34"/><ellipse cx="110" cy="214" rx="52" ry="14" fill="#f7d34f"/>
+<rect x="58" y="176" width="104" height="38" fill="#e7bd34" opacity=".95"/><ellipse cx="110" cy="176" rx="52" ry="14" fill="#f7d34f"/></g>
+<circle cx="230" cy="190" r="62" fill="#f7931a"/><circle cx="230" cy="190" r="50" fill="#ffa940"/><text x="230" y="210" text-anchor="middle" font-size="58" font-weight="800" fill="#fff" font-family="Poppins,sans-serif">₿</text>
+<path d="M40 120 L130 90 L190 104 L290 46" fill="none" stroke="#c9f26b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 40l26 4-8 25" fill="none" stroke="#c9f26b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(318 170)"><path d="M30 0l30 12v24c0 22-14 38-30 46C14 74 0 58 0 36V12z" fill="#0d5c35"/><path d="M16 40l10 10 20-22" fill="none" stroke="#c9f26b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="ui"><div class="panelcard"><div class="k">Account</div><b class="strong">USD · Trust history ✓</b></div><div class="panelcard"><div class="k">Compliance</div><b class="strong">Disclaimers added ✓</b></div></div></div>
       <div class="ind-txt"><h3>Advertise in high-scrutiny categories the compliant way.</h3><div><p class="muted">Finance and crypto education ads face Meta's strictest review. We run them on USD accounts with policy-checked creatives and the disclosures they need.</p><div class="tags"><span>USD lane</span><span>Managed ads recommended</span></div></div></div>
     </div>
   </div>
